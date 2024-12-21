@@ -1,19 +1,7 @@
 ---
-import Library from "@/icons/Library.astro";
-import Equalizer from "@/icons/Equalizer.astro";
-import Search from "@/icons/Search.astro";
-import Menu from "@/icons/Menu.astro";
-import ButtonNav from "@/components/ButtonNav.astro";
 import Layout from "@/layouts/Layout.astro";
-import Play from "@/icons/Play.astro";
-import TrackNext from "@/icons/TrackNext.astro";
-import TrackPrev from "@/icons/TrackPrev.astro";
-import ButtonTrack from "@/components/ButtonTrack.astro";
-import ButtonOp from "@/components/ButtonOp.astro";
-import GraphicEq from "@/icons/GraphicEq.astro";
-import Clock from "@/icons/Clock.astro";
-import ArrowRotate from "@/icons/ArrowRotate.astro";
-import ArrowShuffle from "@/icons/ArrowShuffle.astro";
+import { Navbar } from "@/components/Navbar";
+import { Windows } from "@/components/Windows";
 ---
 
 <Layout>
@@ -21,80 +9,10 @@ import ArrowShuffle from "@/icons/ArrowShuffle.astro";
     class="text-white grid h-screen max-w-screen-lg m-auto grid-rows-[1fr,auto] min-h-[500px]"
   >
     <section class="flex justify-center items-center px-2 pt-2">
-      <div
-        class="text-white max-w-screen-md w-full grid grid-rows-[1fr,1fr] h-full rounded-lg"
-      >
-        <article class="flex justify-center items-center">
-          <div class="sm:w-full sm:max-w-96">
-            <img
-              src="/src/assets/bg-caratula.webp"
-              alt="caratula"
-              class="object-cover size-full rounded-2xl"
-            />
-          </div>
-        </article>
-        <article class="flex justify-center items-center">
-          <div class="flex flex-col w-full">
-						<div class="flex flex-col justify-center items-center py-4 gap-0.5">
-							<h1 class="text-xl font-bold rounded-full bg-black/50 py-1 px-3 ">Titulo</h1>
-							<h2 class="rounded-full bg-black/50 py-1 px-3">Artista</h2>
-						</div>
-            <div class="flex justify-between items-center text-gray-300">
-              <div class="flex gap-2">
-                <ButtonOp> 
-									<GraphicEq />
-								</ButtonOp>
-                <ButtonOp>
-									<Clock />
-								</ButtonOp>
-              </div>
-              <span class="px-2 bg-black/50 rounded-full py-0.5 text-sm">3/42</span
-              >
-              <div class="flex gap-2">
-                <ButtonOp>
-									<ArrowRotate />
-								</ButtonOp>
-                <ButtonOp>
-									<ArrowShuffle />
-								</ButtonOp>
-              </div>
-            </div>
-						<div class="flex justify-center items-center gap-1 py-5 sm:py-20">
-							<ButtonTrack class="size-14">
-								<TrackPrev class="size-8" />
-							</ButtonTrack>
-							<ButtonTrack class="size-20">
-								<Play class="size-12" />
-							</ButtonTrack>
-							<ButtonTrack class="size-14">
-								<TrackNext class="size-8" />
-							</ButtonTrack>
-						</div>
-						<div class="flex justify-between">
-							<span class="px-2 bg-black rounded-full py-0.5 text-sm font-medium">0:00</span>
-							<span class="px-2 bg-black rounded-full py-0.5 text-sm font-medium">3:40</span>
-						</div>
-          </div>
-        </article>
-      </div>
+      <Windows client:load />
     </section>
     <section class="flex justify-center items-center px-2 pb-2">
-      <nav
-        class="bg-black text-gray-300 max-w-screen-md w-full rounded-full flex"
-      >
-        <ButtonNav>
-          <Library />
-        </ButtonNav>
-        <ButtonNav>
-          <Equalizer />
-        </ButtonNav>
-        <ButtonNav>
-          <Search />
-        </ButtonNav>
-        <ButtonNav>
-          <Menu />
-        </ButtonNav>
-      </nav>
+      <Navbar client:load />
     </section>
   </main>
 </Layout>
