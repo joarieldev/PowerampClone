@@ -14,8 +14,11 @@
     "@types/react": "^19.0.2",
     "@types/react-dom": "^19.0.2",
     "astro": "^5.0.9",
+    "music-metadata": "^10.6.4",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
+    "react-file-drop": "^3.1.6",
+    "sonner": "^1.7.1",
     "tailwindcss": "^3.4.17",
     "zustand": "^5.0.2"
   }

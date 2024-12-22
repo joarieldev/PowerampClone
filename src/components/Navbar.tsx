@@ -14,7 +14,7 @@ const nav = [
 export const Navbar = () => {
   const { name, changeName } = useStoreNavbar();
   return (
-    <nav className="bg-black text-gray-400 max-w-screen-md w-full rounded-full flex">
+    <nav className="bg-black text-gray-400 w-full rounded-full flex">
       {nav.map((item) => (
         <button
           key={item.name}

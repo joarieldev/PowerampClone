@@ -1,8 +1,6 @@
 import { Play } from "@/icons/Play";
 import { TrackNext } from "@/icons/TrackNext";
 import { TrackPrev } from "@/icons/TrackPrev";
-// import ButtonTrack from "@/components/ButtonTrack.astro";
-// import ButtonOp from "@/components/ButtonOp.astro";
 import { GraphicEq } from "@/icons/GraphicEq";
 import { Clock } from "@/icons/Clock";
 import { ArrowRotate } from "@/icons/ArrowRotate";
@@ -10,7 +8,7 @@ import { ArrowShuffle } from "@/icons/ArrowShuffle";
 
 export const Main = () => {
   return (
-    <div className="text-white max-w-screen-md w-full grid grid-rows-[1fr,1fr] h-full rounded-lg">
+    <div className="text-white w-full grid grid-rows-[1fr,1fr] h-full rounded-lg">
       <article className="flex justify-center items-center">
         <div className="sm:w-full sm:max-w-96">
           <img
