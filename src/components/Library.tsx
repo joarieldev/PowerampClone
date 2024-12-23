@@ -1,17 +1,17 @@
-import { useEffect, useRef, useState } from "react";
-import { extractAudioMetadata } from "@/lib/get-metadata";
+import { useEffect, useRef } from "react";
 import { Track } from "./Track";
 import { useStoreFiles } from "@/stores/storeFiles";
 import { MusicNotePlus } from "@/icons/MusicNotePlus";
-import { toast, Toaster } from "sonner";
-import type { Files } from "@/interfaces/Files";
+import { Toaster } from "sonner";
+import { useInputRef } from "@/hooks/useInputRef";
 
 export const Library = () => {
   const audioContextRef = useRef<AudioContext | null>(null);
   const gainNodeRef = useRef<GainNode | null>(null);
   const sourceRef = useRef<AudioBufferSourceNode | null>(null);
-  const { files, addFiles } = useStoreFiles();
-  const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const { files } = useStoreFiles();
+
+  const { fileInputRef, handleFileChange, onTargetClick } = useInputRef();
 
   const playAudio = async (file: File) => {
     if (file) {
@@ -55,53 +55,9 @@ export const Library = () => {
   //   }
   // }, [files]);
 
-  const handleFileChange = async () => {
-    const file = fileInputRef.current?.files;
-
-    if (file) {
-      for (let item of file) {
-        if (!item.type.startsWith("audio"))
-          return toast.warning("Solo se pueden cargar archivos de audio");
-      }
-      const newFiles: Files[] = await Promise.all(
-        Array.from(file).map(async (file) => ({
-          metadata: await extractAudioMetadata(file),
-          file,
-        }))
-      );
-
-      addFiles(newFiles);
-    } else {
-      toast.warning("No se pudo cargar el audio");
-    }
-  };
-
-  const onTargetClick = () => {
-    if (fileInputRef.current) {
-      fileInputRef.current.click();
-    }
-  };
-
   return (
     <>
-      {files.length > 0 ? (
-        <div className="w-full h-full">
-          <h1 className="text-white text-2xl font-medium pt-2 pb-3">
-            Biblioteca
-          </h1>
-          <ul>
-            {files.map((item, index) => (
-              <li
-                key={index}
-                onClick={() => playAudio(item.file)}
-                className="hover:bg-black/50 rounded-lg cursor-pointer p-2"
-              >
-                <Track metadata={item.metadata} />
-              </li>
-            ))}
-          </ul>
-        </div>
-      ) : (
+      {files.length === 0 && (
         <>
           <Toaster position="top-right" />
           <div className="flex flex-col items-center justify-center">
@@ -122,6 +78,25 @@ export const Library = () => {
             />
           </div>
         </>
+      )}
+
+      {files.length > 0 && (
+        <div className="w-full h-full">
+          <h1 className="text-white text-2xl font-medium pt-2 pb-3">
+            Biblioteca
+          </h1>
+          <ul>
+            {files.map((item, index) => (
+              <li
+                key={index}
+                onClick={() => playAudio(item.file)}
+                className="hover:bg-black/50 rounded-lg cursor-pointer p-2"
+              >
+                <Track metadata={item.metadata} />
+              </li>
+            ))}
+          </ul>
+        </div>
       )}
     </>
   );
