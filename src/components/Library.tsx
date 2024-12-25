@@ -5,11 +5,13 @@ import { MusicNotePlus } from "@/icons/MusicNotePlus";
 import { Toaster } from "sonner";
 import { useInputRef } from "@/hooks/useInputRef";
 import { usePlayAudio } from "@/hooks/usePlayAudio";
+import { useStoreTrack } from "@/stores/storeTrack";
 
 export const Library = () => {
   const { files } = useStoreFiles();
   const { fileInputRef, handleFileChange, onTargetClick } = useInputRef();
   const { playAudio } = usePlayAudio();
+  const { track } = useStoreTrack();
 
   // useEffect(() => {
   //   if (files.length > 0) {
@@ -50,9 +52,11 @@ export const Library = () => {
           <ul>
             {files.map((item, index) => (
               <li
-                key={index}
+                key={item.id}
                 onClick={() => playAudio(item, index)}
-                className="hover:bg-black/50 rounded-lg cursor-pointer p-2"
+                className={`hover:bg-black/50 rounded-lg cursor-pointer p-2 ${
+                  item.id === track?.id && "bg-black/50"
+                }`}
               >
                 <Track metadata={item.metadata} />
               </li>

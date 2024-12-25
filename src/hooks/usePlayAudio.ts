@@ -3,7 +3,7 @@ import { useAudioContext } from "@/stores/storeAudioContext";
 import { useStoreFiles } from "@/stores/storeFiles";
 import { useStoreNavbar } from "@/stores/storeNavbar";
 import { useStoreTrack } from "@/stores/storeTrack";
-
+import { toast } from "sonner";
 
 export const usePlayAudio = () => {
 
@@ -17,7 +17,8 @@ export const usePlayAudio = () => {
       if (sourceRef.current && sourceRef.current.onended) {
         sourceRef.current.onended = null;
       }
-      changeWindow(files);
+      addTrack(files);
+      changeName("");
 
       if (audioContextRef.current) {
         gainNodeRef.current?.gain.linearRampToValueAtTime(
@@ -62,13 +63,15 @@ export const usePlayAudio = () => {
     const nextTrackIndex = i + 1;
     if (nextTrackIndex < files.length) {
       playAudioContinue(files[nextTrackIndex], nextTrackIndex);
-    } else {
-      console.log("No hay más pistas para reproducir.");
+    }else{
+      toast.info("Lista Finalizada");
     }
   };
 
   const playAudioContinue = async (files: Files, index: number) => {
     if (files.file) {
+      addTrack(files);
+
       if (audioContextRef.current) {
         gainNodeRef.current?.gain.linearRampToValueAtTime(
           0,
@@ -106,11 +109,6 @@ export const usePlayAudio = () => {
 
       gainNode.gain.linearRampToValueAtTime(1, audioContext.currentTime + 1);
     }
-  };
-
-  const changeWindow = (files: Files) => {
-    addTrack(files);
-    changeName("");
   };
 
   return {

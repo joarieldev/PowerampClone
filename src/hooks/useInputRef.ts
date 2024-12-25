@@ -1,13 +1,16 @@
 import type { Files } from "@/interfaces/Files";
 import { extractAudioMetadata } from "@/lib/get-metadata";
 import { useStoreFiles } from "@/stores/storeFiles";
+import { useStoreNavbar } from "@/stores/storeNavbar";
 import { useRef } from "react";
 import { toast } from "sonner";
+import { v4 as uuidv4 } from 'uuid';
 
 export const useInputRef = () => {
 
   const { addFiles } = useStoreFiles();
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const { changeName } = useStoreNavbar();
 
   const handleFileChange = async () => {
     const file = fileInputRef.current?.files;
@@ -22,6 +25,7 @@ export const useInputRef = () => {
     const promise = () => new Promise<Files[]>((resolve) => {
       const newFiles = Promise.all(
         Array.from(file).map(async (file) => ({
+          id: uuidv4(),
           metadata: await extractAudioMetadata(file),
           file,
         }))
@@ -33,11 +37,12 @@ export const useInputRef = () => {
       loading: 'Cargando...',
       success: (data: Files[]) => {
         addFiles(data);
-
         return `Se cargaron ${data.length} archivos`;
       },
       error: 'Algo salió mal',
     });
+
+    changeName("library");
   };
 
   const onTargetClick = () => {
