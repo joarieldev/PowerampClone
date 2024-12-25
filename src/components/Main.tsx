@@ -5,14 +5,17 @@ import { GraphicEq } from "@/icons/GraphicEq";
 import { Clock } from "@/icons/Clock";
 import { ArrowRotate } from "@/icons/ArrowRotate";
 import { ArrowShuffle } from "@/icons/ArrowShuffle";
+import { useStoreTrack } from "@/stores/storeTrack";
+import bgcover from "@/assets/bg-caratula.webp";
 
 export const Main = () => {
+  const { track } = useStoreTrack();
   return (
     <div className="text-white w-full grid grid-rows-[1fr,1fr] h-full rounded-lg">
       <article className="flex justify-center items-center">
         <div className="sm:w-full sm:max-w-96">
           <img
-            src="/src/assets/bg-caratula.webp"
+            src={track?.metadata.cover ? track.metadata.cover : bgcover.src}
             alt="caratula"
             className="object-cover size-full rounded-2xl"
           />
@@ -22,9 +25,11 @@ export const Main = () => {
         <div className="flex flex-col w-full">
           <div className="flex flex-col justify-center items-center py-4 gap-0.5">
             <h1 className="text-xl font-bold rounded-full bg-black/50 py-1 px-3">
-              Titulo
+              {track ? track.metadata.title : "-"}
             </h1>
-            <h2 className="rounded-full bg-black/50 py-1 px-3">Artista</h2>
+            <h2 className="rounded-full bg-black/50 py-1 px-3">
+              {track ? track.metadata.artist : "-"}
+            </h2>
           </div>
           <div className="flex justify-between items-center text-gray-300">
             <div className="flex gap-2">

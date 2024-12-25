@@ -1,7 +1,7 @@
 import type { Files } from "@/interfaces/Files";
 import { extractAudioMetadata } from "@/lib/get-metadata";
 import { useStoreFiles } from "@/stores/storeFiles";
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import { toast } from "sonner";
 
 export const useInputRef = () => {
