@@ -5,11 +5,32 @@ interface State {
   gainNodeRef: React.RefObject<GainNode | null>;
   sourceRef: React.RefObject<AudioBufferSourceNode | null>;
   onendedRef: React.RefObject<any | null>;
+  startTime: number;
+  elapsedTime: number;
+  isPaused: boolean;
+
+  setStartTime: (time: number) => void;
+  setElapsedTime: (time: number) => void;
+  setIsPaused: (paused: boolean) => void;
+  reset: () => void;
 }
 
-export const useAudioContext = create<State>((set) => ({
+export const useStoreAudioContext = create<State>((set) => ({
   audioContextRef: { current: null },
   gainNodeRef: { current: null },
   sourceRef: { current: null },
   onendedRef: { current: null },
+  startTime: 0,
+  elapsedTime: 0,
+  isPaused: false,
+
+  setStartTime: (time) => set({ startTime: time }),
+  setElapsedTime: (time) => set({ elapsedTime: time }),
+  setIsPaused: (paused) => set({ isPaused: paused }),
+  reset: () => set({
+    startTime: 0,
+    elapsedTime: 0,
+    isPaused: false,
+  }),
+
 }));

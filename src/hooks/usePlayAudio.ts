@@ -1,24 +1,26 @@
 import type { Files } from "@/interfaces/Files";
-import { useAudioContext } from "@/stores/storeAudioContext";
+import { useStoreAudioContext } from "@/stores/storeAudioContext";
 import { useStoreFiles } from "@/stores/storeFiles";
 import { useStoreNavbar } from "@/stores/storeNavbar";
 import { useStoreTrack } from "@/stores/storeTrack";
+import { useState } from "react";
 import { toast } from "sonner";
 
 export const usePlayAudio = () => {
 
-  const { audioContextRef, gainNodeRef, sourceRef, onendedRef } = useAudioContext();
+  const { audioContextRef, gainNodeRef, sourceRef, onendedRef, startTime, elapsedTime, isPaused, setStartTime, setElapsedTime, setIsPaused, reset } = useStoreAudioContext();
   const { addTrack } = useStoreTrack();
   const { changeName } = useStoreNavbar();
   const { files } = useStoreFiles();
-  
+
+  const [pressPause, setPressPause] = useState(false);
+  const [pressPlay, setPressPlay] = useState(false);
+
   const playAudio = async (files: Files, index: number) => {
     if (files.file) {
       if (sourceRef.current && sourceRef.current.onended) {
         sourceRef.current.onended = null;
       }
-      addTrack(files);
-      changeName("");
 
       if (audioContextRef.current) {
         gainNodeRef.current?.gain.linearRampToValueAtTime(
@@ -30,6 +32,10 @@ export const usePlayAudio = () => {
         audioContextRef.current.close();
         audioContextRef.current = null;
       }
+
+      addTrack(files);
+      reset();
+      changeName("");
 
       const audioContext = new AudioContext();
       audioContextRef.current = audioContext;
@@ -63,7 +69,13 @@ export const usePlayAudio = () => {
     const nextTrackIndex = i + 1;
     if (nextTrackIndex < files.length) {
       playAudioContinue(files[nextTrackIndex], nextTrackIndex);
-    }else{
+    } else {
+      if (audioContextRef.current) {
+        audioContextRef.current.close();
+        audioContextRef.current = null;
+        reset();
+        setIsPaused(true);
+      }
       toast.info("Lista Finalizada");
     }
   };
@@ -111,7 +123,73 @@ export const usePlayAudio = () => {
     }
   };
 
+  const pause = async () => {
+    if (pressPause) return
+    setPressPause(true);
+
+    if (sourceRef.current && sourceRef.current.onended) {
+      sourceRef.current.onended = null;
+    }
+    if (audioContextRef.current) {
+      gainNodeRef.current?.gain.linearRampToValueAtTime(
+        0,
+        audioContextRef.current.currentTime + 1
+      );
+      sourceRef.current?.stop(audioContextRef.current.currentTime + 1);
+
+      await new Promise((resolve) => setTimeout(resolve, 1000));
+      setElapsedTime(audioContextRef.current.currentTime - startTime);
+      setIsPaused(true);
+      audioContextRef.current.close();
+      audioContextRef.current = null;
+    }
+    setPressPause(false);
+  };
+
+  const play = async (files: Files, index: number) => {
+    if (pressPlay) return;
+    setPressPlay(true);
+
+    if (files.file) {
+      if (sourceRef.current && sourceRef.current.onended) {
+        sourceRef.current.onended = null;
+      }
+
+      const audioContext = new AudioContext();
+      audioContextRef.current = audioContext;
+
+      const audioData = await files.file.arrayBuffer();
+      const audioBuffer = await audioContext.decodeAudioData(audioData);
+
+      const source = audioContext.createBufferSource();
+      sourceRef.current = source;
+      source.buffer = audioBuffer;
+
+      const gainNode = audioContext.createGain();
+      gainNodeRef.current = gainNode;
+      gainNode.gain.setValueAtTime(0, audioContext.currentTime);
+
+      source.connect(gainNode);
+      gainNode.connect(audioContext.destination);
+
+      onendedRef.current = () => {
+        playNextTrack(index);
+      };
+      source.onended = onendedRef.current;
+
+      source.start(0, elapsedTime);
+      setStartTime(audioContext.currentTime - elapsedTime);
+      setIsPaused(false);
+
+      gainNode.gain.linearRampToValueAtTime(1, audioContext.currentTime + 1);
+    }
+    setPressPlay(false);
+  };
+
   return {
     playAudio,
+    pause,
+    isPaused,
+    play,
   }
 }

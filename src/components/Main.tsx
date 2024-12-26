@@ -7,9 +7,13 @@ import { ArrowRotate } from "@/icons/ArrowRotate";
 import { ArrowShuffle } from "@/icons/ArrowShuffle";
 import { useStoreTrack } from "@/stores/storeTrack";
 import bgcover from "@/assets/bg-caratula.webp";
+import { usePlayAudio } from "@/hooks/usePlayAudio";
+import { Pause } from "@/icons/Pause";
 
 export const Main = () => {
   const { track } = useStoreTrack();
+  const { pause, isPaused, play } = usePlayAudio();
+  
   return (
     <div className="text-white w-full grid grid-rows-[1fr,1fr] h-full rounded-lg">
       <article className="flex justify-center items-center">
@@ -56,9 +60,15 @@ export const Main = () => {
             <button className="rounded-full bg-black grid place-content-center transition active:bg-neutral-800 size-14">
               <TrackPrev className="size-8" />
             </button>
-            <button className="rounded-full bg-black grid place-content-center transition active:bg-neutral-800 size-20">
-              <Play className="size-12" />
-            </button>
+            {!track || isPaused ? (
+              <button onClick={() => { track ? play(track, track.index) : null }} className="rounded-full bg-black grid place-content-center transition active:bg-neutral-800 size-20">
+                <Play className="size-12" />
+              </button>
+            ):(
+              <button onClick={() => { track ? pause() : null }} className="rounded-full bg-black grid place-content-center transition active:bg-neutral-800 size-20">
+                <Pause className="size-12" />
+              </button>
+            )}
             <button className="rounded-full bg-black grid place-content-center transition active:bg-neutral-800 size-14">
               <TrackNext className="size-8" />
             </button>

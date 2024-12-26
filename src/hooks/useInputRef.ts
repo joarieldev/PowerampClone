@@ -24,8 +24,9 @@ export const useInputRef = () => {
 
     const promise = () => new Promise<Files[]>((resolve) => {
       const newFiles = Promise.all(
-        Array.from(file).map(async (file) => ({
+        Array.from(file).map(async (file, index) => ({
           id: uuidv4(),
+          index: index,
           metadata: await extractAudioMetadata(file),
           file,
         }))

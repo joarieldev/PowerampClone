@@ -50,10 +50,10 @@ export const Library = () => {
             Biblioteca
           </h1>
           <ul>
-            {files.map((item, index) => (
+            {files.map((item) => (
               <li
                 key={item.id}
-                onClick={() => playAudio(item, index)}
+                onClick={() => playAudio(item, item.index)}
                 className={`hover:bg-black/50 rounded-lg cursor-pointer p-2 ${
                   item.id === track?.id && "bg-black/50"
                 }`}
