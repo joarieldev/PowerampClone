@@ -1,10 +1,11 @@
+import type { RefObject } from "react";
 import { create } from "zustand";
 
 interface State {
-  audioContextRef: React.RefObject<AudioContext | null>;
-  gainNodeRef: React.RefObject<GainNode | null>;
-  sourceRef: React.RefObject<AudioBufferSourceNode | null>;
-  onendedRef: React.RefObject<any | null>;
+  audioContextRef: RefObject<AudioContext | null>;
+  gainNodeRef: RefObject<GainNode | null>;
+  sourceRef: RefObject<AudioBufferSourceNode | null>;
+  onendedRef: RefObject<any | null>;
   startTime: number;
   elapsedTime: number;
   isPaused: boolean;

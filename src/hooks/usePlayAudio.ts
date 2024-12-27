@@ -76,7 +76,7 @@ export const usePlayAudio = () => {
         reset();
         setIsPaused(true);
       }
-      toast.info("Lista Finalizada");
+      toast.info("Lista finalizada");
     }
   };
 
@@ -186,10 +186,30 @@ export const usePlayAudio = () => {
     setPressPlay(false);
   };
 
+  const prev = (i: number) => {
+    const prevTrackIndex = i - 1;
+    if (prevTrackIndex >= 0) {
+      playAudio(files[prevTrackIndex], prevTrackIndex);
+    } else {
+      toast.info("Inicio de la lista");
+    }
+  }
+
+  const next = (i: number) => {
+    const nextTrackIndex = i + 1;
+    if (nextTrackIndex < files.length) {
+      playAudio(files[nextTrackIndex], nextTrackIndex);
+    } else {
+      toast.info("Fin de la lista");
+    }
+  }
+
   return {
     playAudio,
     pause,
     isPaused,
     play,
+    prev,
+    next,
   }
 }

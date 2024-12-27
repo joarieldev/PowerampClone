@@ -12,8 +12,8 @@ import { Pause } from "@/icons/Pause";
 
 export const Main = () => {
   const { track } = useStoreTrack();
-  const { pause, isPaused, play } = usePlayAudio();
-  
+  const { pause, isPaused, play, prev, next } = usePlayAudio();
+
   return (
     <div className="text-white w-full grid grid-rows-[1fr,1fr] h-full rounded-lg">
       <article className="flex justify-center items-center">
@@ -57,19 +57,39 @@ export const Main = () => {
             </div>
           </div>
           <div className="flex justify-center items-center gap-1 py-5 sm:py-20">
-            <button className="rounded-full bg-black grid place-content-center transition active:bg-neutral-800 size-14">
+            <button
+              onClick={() => {
+                track ? prev(track.index) : null;
+              }}
+              className="rounded-full bg-black grid place-content-center transition active:bg-neutral-800 size-14"
+            >
               <TrackPrev className="size-8" />
             </button>
             {!track || isPaused ? (
-              <button onClick={() => { track ? play(track, track.index) : null }} className="rounded-full bg-black grid place-content-center transition active:bg-neutral-800 size-20">
+              <button
+                onClick={() => {
+                  track ? play(track, track.index) : null;
+                }}
+                className="rounded-full bg-black grid place-content-center transition active:bg-neutral-800 size-20"
+              >
                 <Play className="size-12" />
               </button>
-            ):(
-              <button onClick={() => { track ? pause() : null }} className="rounded-full bg-black grid place-content-center transition active:bg-neutral-800 size-20">
+            ) : (
+              <button
+                onClick={() => {
+                  track ? pause() : null;
+                }}
+                className="rounded-full bg-black grid place-content-center transition active:bg-neutral-800 size-20"
+              >
                 <Pause className="size-12" />
               </button>
             )}
-            <button className="rounded-full bg-black grid place-content-center transition active:bg-neutral-800 size-14">
+            <button
+              onClick={() => {
+                track ? next(track.index) : null;
+              }}
+              className="rounded-full bg-black grid place-content-center transition active:bg-neutral-800 size-14"
+            >
               <TrackNext className="size-8" />
             </button>
           </div>
