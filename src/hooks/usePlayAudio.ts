@@ -1,5 +1,6 @@
 import type { Files } from "@/interfaces/Files";
 import { useStoreAudioContext } from "@/stores/storeAudioContext";
+import { useStoreDrawWave } from "@/stores/storeDrawWave";
 import { useStoreFiles } from "@/stores/storeFiles";
 import { useStoreNavbar } from "@/stores/storeNavbar";
 import { useStoreTrack } from "@/stores/storeTrack";
@@ -12,6 +13,7 @@ export const usePlayAudio = () => {
   const { addTrack } = useStoreTrack();
   const { changeName } = useStoreNavbar();
   const { files } = useStoreFiles();
+  const { addWave } = useStoreDrawWave();
 
   const [pressPause, setPressPause] = useState(false);
   const [pressPlay, setPressPlay] = useState(false);
@@ -42,6 +44,8 @@ export const usePlayAudio = () => {
 
       const audioData = await files.file.arrayBuffer();
       const audioBuffer = await audioContext.decodeAudioData(audioData);
+
+      wave(audioBuffer);
 
       const source = audioContext.createBufferSource();
       sourceRef.current = source;
@@ -100,6 +104,8 @@ export const usePlayAudio = () => {
 
       const audioData = await files.file.arrayBuffer();
       const audioBuffer = await audioContext.decodeAudioData(audioData);
+
+      wave(audioBuffer);
 
       const source = audioContext.createBufferSource();
       sourceRef.current = source;
@@ -202,6 +208,24 @@ export const usePlayAudio = () => {
     } else {
       toast.info("Fin de la lista");
     }
+  }
+
+  const wave = (buffer: AudioBuffer) => {
+    if (!buffer) return;
+    const channelData = buffer.getChannelData(0);
+
+    const step = Math.ceil(channelData.length / 80);
+    const amp = 40;
+
+    const w = []
+    for (let i = 0; i < 80; i++) {
+      const slice = channelData.slice(i * step, (i + 1) * step);
+      const min = Math.min(...slice);
+      const max = Math.max(...slice);
+      const barHeight = Math.abs(max - min) * amp;
+      w.push(barHeight);
+    }
+    addWave(w);
   }
 
   return {

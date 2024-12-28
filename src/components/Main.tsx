@@ -9,10 +9,14 @@ import { useStoreTrack } from "@/stores/storeTrack";
 import bgcover from "@/assets/bg-caratula.webp";
 import { usePlayAudio } from "@/hooks/usePlayAudio";
 import { Pause } from "@/icons/Pause";
+import { useStoreFiles } from "@/stores/storeFiles";
+import { useStoreDrawWave } from "@/stores/storeDrawWave";
 
 export const Main = () => {
   const { track } = useStoreTrack();
   const { pause, isPaused, play, prev, next } = usePlayAudio();
+  const { files } = useStoreFiles();
+  const { wave } = useStoreDrawWave();
 
   return (
     <div className="text-white w-full grid grid-rows-[1fr,1fr] h-full rounded-lg">
@@ -45,7 +49,7 @@ export const Main = () => {
               </button>
             </div>
             <span className="px-2 bg-black/50 rounded-full py-0.5 text-sm">
-              3/42
+              {track ? `${track.index + 1}/${files.length}` : "-/-"}
             </span>
             <div className="flex gap-2">
               <button className="bg-black/50 rounded-full grid place-content-center transition active:bg-neutral-800/50 py-1 px-5">
@@ -56,7 +60,16 @@ export const Main = () => {
               </button>
             </div>
           </div>
-          <div className="flex justify-center items-center gap-1 py-5 sm:py-20">
+          <div className="flex justify-center items-center gap-1 py-5 sm:py-20 relative">
+            <div className="absolute inset-0 grid grid-cols-[repeat(auto-fit,minmax(1px,1fr))] gap-0.5 -z-10 py-2 px-1 items-center">
+              {wave.map((height, index) => (
+                <div
+                  key={index}
+                  className="bg-white w-full rounded-full"
+                  style={{ height: `${height}%` }}
+                />
+              ))}
+            </div>
             <button
               onClick={() => {
                 track ? prev(track.index) : null;
