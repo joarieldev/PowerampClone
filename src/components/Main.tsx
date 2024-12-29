@@ -14,7 +14,7 @@ import { useStoreDrawWave } from "@/stores/storeDrawWave";
 
 export const Main = () => {
   const { track } = useStoreTrack();
-  const { pause, isPaused, play, prev, next } = usePlayAudio();
+  const { pause, isPaused, play, prev, next, duration, elapsedTime, progressWave, formatTime } = usePlayAudio();
   const { files } = useStoreFiles();
   const { wave } = useStoreDrawWave();
 
@@ -65,7 +65,7 @@ export const Main = () => {
               {wave.map((height, index) => (
                 <div
                   key={index}
-                  className="bg-white w-full rounded-full"
+                  className={`bg-white w-full transition ease-linear rounded-full ${progressWave && index > progressWave ? "" : "bg-zinc-600 duration-[2s]"}`}
                   style={{ height: `${height}%` }}
                 />
               ))}
@@ -108,10 +108,10 @@ export const Main = () => {
           </div>
           <div className="flex justify-between">
             <span className="px-2 bg-black rounded-full py-0.5 text-sm font-medium">
-              0:00
+            {formatTime(elapsedTime)}
             </span>
             <span className="px-2 bg-black rounded-full py-0.5 text-sm font-medium">
-              3:40
+            {formatTime(duration)}
             </span>
           </div>
         </div>

@@ -4,12 +4,12 @@ import { useStoreDrawWave } from "@/stores/storeDrawWave";
 import { useStoreFiles } from "@/stores/storeFiles";
 import { useStoreNavbar } from "@/stores/storeNavbar";
 import { useStoreTrack } from "@/stores/storeTrack";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "sonner";
 
 export const usePlayAudio = () => {
 
-  const { audioContextRef, gainNodeRef, sourceRef, onendedRef, startTime, elapsedTime, isPaused, setStartTime, setElapsedTime, setIsPaused, reset } = useStoreAudioContext();
+  const { audioContextRef, gainNodeRef, sourceRef, onendedRef, startTime, elapsedTime, isPaused, setStartTime, setElapsedTime, setIsPaused, duration, setDuration, progressWave, setProgressWave, reset } = useStoreAudioContext();
   const { addTrack } = useStoreTrack();
   const { changeName } = useStoreNavbar();
   const { files } = useStoreFiles();
@@ -46,6 +46,7 @@ export const usePlayAudio = () => {
       const audioBuffer = await audioContext.decodeAudioData(audioData);
 
       wave(audioBuffer);
+      setDuration(audioBuffer.duration);
 
       const source = audioContext.createBufferSource();
       sourceRef.current = source;
@@ -67,7 +68,7 @@ export const usePlayAudio = () => {
 
       gainNode.gain.linearRampToValueAtTime(1, audioContext.currentTime + 1);
     }
-  };
+  }
 
   const playNextTrack = (i: number) => {
     const nextTrackIndex = i + 1;
@@ -82,7 +83,7 @@ export const usePlayAudio = () => {
       }
       toast.info("Lista finalizada");
     }
-  };
+  }
 
   const playAudioContinue = async (files: Files, index: number) => {
     if (files.file) {
@@ -106,6 +107,8 @@ export const usePlayAudio = () => {
       const audioBuffer = await audioContext.decodeAudioData(audioData);
 
       wave(audioBuffer);
+      setElapsedTime(0);
+      setDuration(audioBuffer.duration);
 
       const source = audioContext.createBufferSource();
       sourceRef.current = source;
@@ -127,7 +130,7 @@ export const usePlayAudio = () => {
 
       gainNode.gain.linearRampToValueAtTime(1, audioContext.currentTime + 1);
     }
-  };
+  }
 
   const pause = async () => {
     if (pressPause) return
@@ -150,7 +153,7 @@ export const usePlayAudio = () => {
       audioContextRef.current = null;
     }
     setPressPause(false);
-  };
+  }
 
   const play = async (files: Files, index: number) => {
     if (pressPlay) return;
@@ -190,7 +193,7 @@ export const usePlayAudio = () => {
       gainNode.gain.linearRampToValueAtTime(1, audioContext.currentTime + 1);
     }
     setPressPlay(false);
-  };
+  }
 
   const prev = (i: number) => {
     const prevTrackIndex = i - 1;
@@ -228,6 +231,28 @@ export const usePlayAudio = () => {
     addWave(w);
   }
 
+  useEffect(() => {
+    const interval = setInterval(() => {
+      if (!audioContextRef.current || !sourceRef.current?.buffer) return;
+
+      const currentTime = audioContextRef.current.currentTime - startTime;
+      if(currentTime < duration){
+        setElapsedTime(currentTime);
+      }
+
+      const progressPercentage = (currentTime / duration) * 100;
+      const step = Math.floor((progressPercentage / 100) * 80);
+      setProgressWave(step);
+    }, 1000);
+    return () => clearInterval(interval);
+  }, [sourceRef.current, progressWave]);
+
+  const formatTime = (time: number) => {
+    const minutes = Math.floor(time / 60);
+    const seconds = Math.floor(time % 60);
+    return `${minutes}:${seconds < 10 ? "0" : ""}${seconds}`;
+  }
+
   return {
     playAudio,
     pause,
@@ -235,5 +260,9 @@ export const usePlayAudio = () => {
     play,
     prev,
     next,
+    duration,
+    elapsedTime,
+    progressWave,
+    formatTime,
   }
 }

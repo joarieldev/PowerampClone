@@ -9,7 +9,7 @@ export async function extractAudioMetadata(file: File) {
   let duration = '00:00';
   if (isDuration !== undefined) {
     const minutes = Math.floor(isDuration / 60);
-    const seconds = Math.round(isDuration % 60);
+    const seconds = Math.floor(isDuration % 60);
     duration = `${minutes}:${seconds.toString().padStart(2, '0')}`;
   }
   const album = metadata.common.album || 'Desconocido';
