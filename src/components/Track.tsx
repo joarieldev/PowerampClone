@@ -8,7 +8,7 @@ interface Props {
 
 export const Track = ({ metadata }: Props) => {
   return (
-    <div className="flex flex-row gap-6">
+    <div className="flex flex-row gap-6 h-24 items-center">
       <div className="w-36">
         <img
           src={metadata.cover ? metadata.cover : bgcover.src}
@@ -17,8 +17,8 @@ export const Track = ({ metadata }: Props) => {
         />
       </div>
       <div className="flex flex-col gap-0.5 justify-center">
-        <h1 className="font-bold text-lg">{metadata.title}</h1>
-        <h2>{metadata.artist}</h2>
+        <h1 className="font-bold text-lg truncate max-sm:w-44">{metadata.title}</h1>
+        <h2 className="truncate max-sm:w-44">{metadata.artist}</h2>
         <h3 className="text-sm inline-flex items-center gap-1">
           <MusicClefTreble className="size-3.5"/>
           {`${metadata.duration} | ${metadata.format}`} 

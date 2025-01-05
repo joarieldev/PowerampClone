@@ -6,13 +6,13 @@ import { Windows } from "@/components/Windows";
 
 <Layout>
   <main
-    class="text-white grid h-screen max-w-screen-md m-auto grid-rows-[1fr,auto] min-h-[500px]"
+    class="text-white grid h-screen max-w-screen-md m-auto grid-rows-[1fr] min-w-[320px]"
   >
-    <section class="flex justify-center items-center px-2 pt-2 overflow-auto">
+    <section class="flex justify-center items-center px-2 pt-2 pb-14">
       <Windows client:load />
     </section>
-    <section class="flex justify-center items-center px-2 pb-2">
+    <footer class="fixed bottom-3 max-w-screen-md w-full px-2">
       <Navbar client:load />
-    </section>
+    </footer>
   </main>
 </Layout>

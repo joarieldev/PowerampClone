@@ -19,9 +19,9 @@ export const Main = () => {
   const { wave } = useStoreDrawWave();
 
   return (
-    <div className="text-white w-full grid grid-rows-[1fr,1fr] h-full rounded-lg">
-      <article className="flex justify-center items-center">
-        <div className="sm:w-full sm:max-w-96">
+    <div className="text-white w-full grid grid-rows-[1fr,auto,1fr] h-full">
+      <article className="flex flex-col justify-center items-center">
+        <div className="w-full sm:max-w-96 ">
           <img
             src={track?.metadata.cover ? track.metadata.cover : bgcover.src}
             alt="caratula"
@@ -29,16 +29,18 @@ export const Main = () => {
           />
         </div>
       </article>
+      <article>
+        <div className="flex flex-col justify-center items-center py-2 gap-0.5">
+          <h1 className="text-xl font-bold rounded-full bg-black/50 py-1 px-3 truncate text-clip max-w-72">
+            {track ? track.metadata.title : "-"}
+          </h1>
+          <h2 className="rounded-full bg-black/50 py-1 px-3 truncate text-clip max-w-72">
+            {track ? track.metadata.artist : "-"}
+          </h2>
+        </div>
+      </article>
       <article className="flex justify-center items-center">
         <div className="flex flex-col w-full">
-          <div className="flex flex-col justify-center items-center py-4 gap-0.5">
-            <h1 className="text-xl font-bold rounded-full bg-black/50 py-1 px-3">
-              {track ? track.metadata.title : "-"}
-            </h1>
-            <h2 className="rounded-full bg-black/50 py-1 px-3">
-              {track ? track.metadata.artist : "-"}
-            </h2>
-          </div>
           <div className="flex justify-between items-center text-gray-300">
             <div className="flex gap-2">
               <button className="bg-black/50 rounded-full grid place-content-center transition active:bg-neutral-800/50 py-1 px-5">
@@ -60,7 +62,7 @@ export const Main = () => {
               </button>
             </div>
           </div>
-          <div className="flex justify-center items-center gap-1 py-5 sm:py-20 relative">
+          <div className="flex justify-center items-center gap-1 py-20 relative">
             <div className="absolute inset-0 grid grid-cols-[repeat(auto-fit,minmax(1px,1fr))] gap-0.5 -z-10 py-2 px-1 items-center">
               {wave.map((height, index) => (
                 <div
