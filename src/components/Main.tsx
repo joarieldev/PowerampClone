@@ -67,7 +67,7 @@ export const Main = () => {
               {wave.map((height, index) => (
                 <div
                   key={index}
-                  className={`bg-white w-full transition ease-linear rounded-full ${progressWave && index > progressWave ? "" : "bg-zinc-600 duration-[2s]"}`}
+                  className={`bg-white w-full transition-[height,background-color] ease-linear duration-1000 rounded-full ${progressWave && index > progressWave ? "" : "bg-zinc-600"}`}
                   style={{ height: `${height}%` }}
                 />
               ))}
@@ -83,7 +83,7 @@ export const Main = () => {
             {!track || isPaused ? (
               <button
                 onClick={() => {
-                  track ? play(track, track.index) : null;
+                  track ? play() : null;
                 }}
                 className="rounded-full bg-black grid place-content-center transition active:bg-neutral-800 size-20"
               >
