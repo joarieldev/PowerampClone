@@ -8,7 +8,7 @@ import { v4 as uuidv4 } from 'uuid';
 
 export const useInputRef = () => {
 
-  const { addFiles } = useStoreFiles();
+  const { addFiles, files } = useStoreFiles();
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const { changeName } = useStoreNavbar();
 
@@ -23,10 +23,11 @@ export const useInputRef = () => {
     }
 
     const promise = () => new Promise<Files[]>((resolve) => {
+      const isIndexes = files.length > 0
       const newFiles = Promise.all(
         Array.from(file).map(async (file, index) => ({
           id: uuidv4(),
-          index: index,
+          index: isIndexes ? files.length + index : index,
           metadata: await extractAudioMetadata(file),
           file,
         }))
