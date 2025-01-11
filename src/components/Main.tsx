@@ -11,14 +11,30 @@ import { usePlayAudio } from "@/hooks/usePlayAudio";
 import { Pause } from "@/icons/Pause";
 import { useStoreFiles } from "@/stores/storeFiles";
 import { useStoreDrawWave } from "@/stores/storeDrawWave";
+import { useModal } from "@/stores/storeModal";
+import { Modal } from "./Modal";
+import { useState } from "react";
+import { ModalVisualizer } from "./ModalVisualizer";
+import { ModalTimer } from "./ModalTimer";
+
+const MODAL = {
+  none: "",
+  visualizer: ModalVisualizer,
+  timer: ModalTimer,
+}
 
 export const Main = () => {
   const { track } = useStoreTrack();
   const { pause, isPaused, play, prev, next, duration, elapsedTime, progressWave, formatTime } = usePlayAudio();
   const { files } = useStoreFiles();
   const { wave } = useStoreDrawWave();
+  const { isModal, handleModal } = useModal();
+  const [selectedModal, setSelectedModal] = useState<keyof typeof MODAL>("none");
 
+  const OpModal = MODAL[selectedModal]
+//player settings, player buttons, player info
   return (
+    <>
     <div className="text-white w-full grid grid-rows-[1fr,auto,1fr] h-full">
       <article className="flex flex-col justify-center items-center">
         <div className="w-full sm:max-w-96 ">
@@ -43,10 +59,10 @@ export const Main = () => {
         <div className="flex flex-col w-full">
           <div className="flex justify-between items-center text-gray-300">
             <div className="flex gap-2">
-              <button className="bg-black/50 rounded-full grid place-content-center transition active:bg-neutral-800/50 py-1 px-5">
+              <button onClick={()=>{handleModal();setSelectedModal("visualizer");}} className="bg-black/50 rounded-full grid place-content-center transition active:bg-neutral-800/50 py-1 px-5">
                 <GraphicEq />
               </button>
-              <button className="bg-black/50 rounded-full grid place-content-center transition active:bg-neutral-800/50 py-1 px-5">
+              <button onClick={()=>{handleModal();setSelectedModal("timer");}} className="bg-black/50 rounded-full grid place-content-center transition active:bg-neutral-800/50 py-1 px-5">
                 <Clock />
               </button>
             </div>
@@ -119,5 +135,7 @@ export const Main = () => {
         </div>
       </article>
     </div>
+    {isModal && <Modal>{<OpModal />}</Modal>}
+    </>
   );
 };
