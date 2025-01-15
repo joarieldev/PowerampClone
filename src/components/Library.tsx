@@ -54,8 +54,8 @@ export const Library = () => {
               <li
                 key={item.id}
                 onClick={() => playAudio(item, item.index)}
-                className={`hover:bg-black/50 rounded-lg cursor-pointer p-2 ${
-                  item.id === track?.id && "bg-black/50"
+                className={`hover:bg-neutral-700/50 rounded-lg cursor-pointer p-2 ${
+                  item.id === track?.id && "bg-neutral-700/50"
                 }`}
               >
                 <Track metadata={item.metadata} />
