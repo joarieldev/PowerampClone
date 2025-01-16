@@ -13,7 +13,7 @@ export const Track = ({ metadata }: Props) => {
         <img
           src={metadata.cover ? metadata.cover : bgcover.src}
           alt="cover"
-          className="object-cover rounded-3xl"
+          className="object-cover rounded-3xl aspect-video"
         />
       </div>
       <div className="flex flex-col gap-0.5 justify-center">

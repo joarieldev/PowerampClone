@@ -7,18 +7,18 @@ export const Main = () => {
   const { track } = useStoreTrack();
 
   return (
-    <div className="text-white w-full grid grid-rows-[1fr,auto,1fr] h-full">
-      <article className="flex flex-col justify-center items-center">
-        <div className="w-full sm:max-w-96 ">
-          <img
-            src={track?.metadata.cover ? track.metadata.cover : bgcover.src}
-            alt="caratula"
-            className="object-cover size-full rounded-2xl"
-          />
+    <div className="text-white w-full grid grid-rows-[auto,1fr] sm:grid-rows-[1fr,auto] h-full">
+      <article className="flex flex-col justify-around">
+        <div className="flex justify-center items-center h-96 sm:h-full">
+          <div className="w-full sm:max-w-44 2xl:max-w-96">
+            <img
+              src={track?.metadata.cover ? track.metadata.cover : bgcover.src}
+              alt="caratula"
+              className="object-contain size-full rounded-2xl"
+            />
+          </div>
         </div>
-      </article>
-      <article>
-        <div className="flex flex-col justify-center items-center py-2 gap-0.5">
+        <div className="flex flex-col justify-center items-center py-2 gap-0.">
           <h1 className="text-xl font-bold rounded-full bg-neutral-900/50 py-1 px-3 truncate text-clip max-w-72">
             {track ? track.metadata.title : "-"}
           </h1>
@@ -27,6 +27,8 @@ export const Main = () => {
           </h2>
         </div>
       </article>
+      {/* <article>
+      </article> */}
       <article className="flex justify-center items-center">
         <div className="flex flex-col w-full">
           <PlayerSettings />

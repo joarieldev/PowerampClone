@@ -23,7 +23,7 @@ export const PlayerButtons = () => {
 
   return (
     <>
-      <div className="flex justify-center items-center gap-1 py-20 relative">
+      <div className="flex justify-center items-center gap-1 py-16 2xl:py-20 relative">
         <div className="absolute inset-0 grid grid-cols-[repeat(auto-fit,minmax(1px,1fr))] gap-0.5 -z-10 py-2 px-1 items-center">
           {wave.map((height, index) => (
             <div
