@@ -6,12 +6,22 @@ import { Search } from "./Search";
 import { Settings } from "./Settings";
 import { Upload } from "./Upload";
 import { BgCover } from "./BgCover";
+import { useStoreVisualizer } from "@/stores/storeVisualizer";
+import { BgVisualizer } from "./BgVisualizer";
 
 export const Windows = () => {
   const { name } = useStoreNavbar();
+  const { visualizer } = useStoreVisualizer();
+
   return (
     <>
-      <BgCover />
+      {
+        visualizer === "none" ? (
+          <BgCover />
+        ):(
+          <BgVisualizer />
+        )
+      }
       {name === "" && <Main />}
       {name === "library" && <Library />}
       {name === "equalizer" && <Equalizer />}
