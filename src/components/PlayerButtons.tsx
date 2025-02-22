@@ -75,6 +75,17 @@ export const PlayerButtons = () => {
         <span className="px-2 bg-black rounded-full py-0.5 text-sm font-medium">
           {formatTime(elapsedTime)}
         </span>
+        <span className="px-2 bg-black rounded-full py-0.5 text-xs">
+          {track
+            ? [
+                track.metadata.sampleRate,
+                " ",
+                track.metadata.bitrate,
+                " ",
+                track.metadata.codec,
+              ]
+            : "-"}
+        </span>
         <span className="px-2 bg-black rounded-full py-0.5 text-sm font-medium">
           {formatTime(duration)}
         </span>

@@ -21,6 +21,10 @@ export async function extractAudioMetadata(file: File) {
     cover = URL.createObjectURL(new Blob([coverData]));
   }
 
+  const sampleRate = metadata.format.sampleRate ? (metadata.format.sampleRate / 1000).toFixed(1) + ' KHZ' : 'No disponible';
+  const bitrate = metadata.format.bitrate ? (metadata.format.bitrate / 1000).toFixed(0) + ' KBPS' : 'No disponible';
+  const codec = metadata.format.codec || 'Desconocido';
+
   return {
     title,
     artist,
@@ -28,5 +32,8 @@ export async function extractAudioMetadata(file: File) {
     duration,
     format,
     cover,
+    sampleRate,
+    bitrate,
+    codec,
   };
 }

@@ -4,4 +4,7 @@ export interface Metadata {
   cover: string | null;
   duration: string;
   format: string;
+  sampleRate: string;
+  bitrate: string;
+  codec: string;
 }
