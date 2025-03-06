@@ -27,8 +27,6 @@ export const Main = () => {
           </h2>
         </div>
       </article>
-      {/* <article>
-      </article> */}
       <article className="flex justify-center items-center">
         <div className="flex flex-col w-full">
           <PlayerSettings />

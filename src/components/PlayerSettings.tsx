@@ -9,20 +9,30 @@ import { ModalVisualizer } from "./ModalVisualizer";
 import { ModalTimer } from "./ModalTimer";
 import { useStoreTrack } from "@/stores/storeTrack";
 import { Modal } from "./Modal";
+import { useStoreVisualizer } from "@/stores/storeVisualizer";
+import { GraphicEq2 } from "@/icons/GraphicEq2";
+import { GraphicEq3 } from "@/icons/GraphicEq3";
 
 const MODAL = {
   none: "",
   visualizer: ModalVisualizer,
   timer: ModalTimer,
 };
+const ICON_VISUALIZER = {
+  none: GraphicEq3,
+  middle: GraphicEq2,
+  full: GraphicEq,
+}
 
 export const PlayerSettings = () => {
   const { track } = useStoreTrack();
   const { files } = useStoreFiles();
   const { isModal, handleModal } = useModal();
   const [selectedModal, setSelectedModal] = useState<keyof typeof MODAL>("none");
+  const { visualizer } = useStoreVisualizer();
 
   const OpModal = MODAL[selectedModal];
+  const IconVisualizer = ICON_VISUALIZER[visualizer];
 
   return (
     <>
@@ -35,7 +45,7 @@ export const PlayerSettings = () => {
             }}
             className="bg-neutral-900/50 rounded-full grid place-content-center transition active:bg-neutral-800/50 py-1 px-5"
           >
-            <GraphicEq />
+           <IconVisualizer />
           </button>
           <button
             onClick={() => {
