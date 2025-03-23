@@ -2,6 +2,7 @@ import { useStoreTrack } from "@/stores/storeTrack";
 import bgcover from "@/assets/bg-caratula.webp";
 import { PlayerSettings } from "./PlayerSettings";
 import { PlayerButtons } from "./PlayerButtons";
+import { ToggleVisualizer } from "./ToggleVisualizer";
 
 export const Main = () => {
   const { track } = useStoreTrack();
@@ -9,6 +10,7 @@ export const Main = () => {
   return (
     <div className="text-white w-full grid grid-rows-[auto,1fr] sm:grid-rows-[1fr,auto] h-full">
       <article className="flex flex-col justify-around">
+        <ToggleVisualizer />
         <div className="flex justify-center items-center h-96 sm:h-full">
           <div className="w-full sm:max-w-44 2xl:max-w-96">
             <img
