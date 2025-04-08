@@ -8,7 +8,7 @@ import { toast } from "sonner";
 
 export const usePlayAudio = () => {
 
-  const { audioContextRef, elapsedTime, isPaused, setElapsedTime, setIsPaused, duration, setDuration, progressWave, setProgressWave, reset } = useStoreAudioContext();
+  const { audioContextRef, elapsedTime, isPaused, setElapsedTime, setIsPaused, duration, setDuration, progressWave, setProgressWave, reset, setSourceNode } = useStoreAudioContext();
   const { addTrack, track } = useStoreTrack();
   const { changeName } = useStoreNavbar();
   const { files } = useStoreFiles();
@@ -42,6 +42,7 @@ export const usePlayAudio = () => {
 
     if (audioElement) {
       const sourceNode = audioContextRef.current.createMediaElementSource(audioElement);
+      setSourceNode(sourceNode);
       sourceNode.connect(audioContextRef.current.destination);
 
       audioContextRef.current.resume().then(() => {

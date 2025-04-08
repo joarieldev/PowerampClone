@@ -7,12 +7,16 @@ interface State {
   isPaused: boolean;
   duration: number;
   progressWave: number | null;
+  sourceNode: MediaElementAudioSourceNode | null;
+  analyserNode: AnalyserNode | null;
 
   setElapsedTime: (time: number) => void;
   setIsPaused: (paused: boolean) => void;
   setDuration: (duration: number) => void;
   setProgressWave: (progressWave: number) => void;
   reset: () => void;
+  setSourceNode: (sourceNode: MediaElementAudioSourceNode | null) => void;
+  setAnalyserNode: (analyserNode: AnalyserNode | null) => void;
 }
 
 export const useStoreAudioContext = create<State>((set) => ({
@@ -21,6 +25,8 @@ export const useStoreAudioContext = create<State>((set) => ({
   isPaused: false,
   duration: 0,
   progressWave: null,
+  sourceNode: null,
+  analyserNode: null,
 
   setElapsedTime: (time) => set({ elapsedTime: time }),
   setIsPaused: (paused) => set({ isPaused: paused }),
@@ -30,5 +36,7 @@ export const useStoreAudioContext = create<State>((set) => ({
     elapsedTime: 0,
     isPaused: false,
   }),
+  setSourceNode: (sourceNode) => set({ sourceNode: sourceNode }),
+  setAnalyserNode: (analyserNode) => set({ analyserNode: analyserNode }),
 
 }));
