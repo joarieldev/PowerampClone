@@ -2,18 +2,18 @@ import { useStoreAudioContext } from "@/stores/storeAudioContext";
 
 export const useVisualizer = () => {
 
-  const { audioContextRef, sourceNode, analyserNode, setAnalyserNode } = useStoreAudioContext();
+  const { audioContext, sourceNode, analyserNode, setAnalyserNode } = useStoreAudioContext();
 
   const sendAnalyser = () => {
-    if (!audioContextRef.current || !sourceNode) return;
-    const analyserNode = audioContextRef.current.createAnalyser();
+    if (!audioContext || !sourceNode) return;
+    const analyserNode = audioContext.createAnalyser();
     analyserNode.fftSize = 256;
     sourceNode.connect(analyserNode);
     setAnalyserNode(analyserNode)
   }
 
   const removeAnalyser = () => {
-    if (!audioContextRef.current || !analyserNode) return;
+    if (!audioContext || !analyserNode) return;
     analyserNode.disconnect();
     setAnalyserNode(null);
   }

@@ -8,7 +8,7 @@ import { toast } from "sonner";
 
 export const usePlayAudio = () => {
 
-  const { audioContextRef, elapsedTime, isPaused, setElapsedTime, setIsPaused, duration, setDuration, progressWave, setProgressWave, reset, setSourceNode } = useStoreAudioContext();
+  const { audioContext, setAudioContext, elapsedTime, isPaused, setElapsedTime, setIsPaused, duration, setDuration, progressWave, setProgressWave, reset, setSourceNode } = useStoreAudioContext();
   const { addTrack, track } = useStoreTrack();
   const { changeName } = useStoreNavbar();
   const { files } = useStoreFiles();
@@ -17,12 +17,13 @@ export const usePlayAudio = () => {
   const playAudio = async (files: Files, index: number) => {
     if (!files.file) return
 
-    if (audioContextRef.current) {
-      audioContextRef.current.close();
-      audioContextRef.current = null;
+    if (audioContext && audioContext.state !== "closed") {
+      await audioContext.close();
+      setAudioContext(null);
     }
 
-    audioContextRef.current = new AudioContext();
+    const newAudioContext = new AudioContext();
+    setAudioContext(newAudioContext);
     const audioElement = new Audio(URL.createObjectURL(files.file));
 
     audioElement.onloadeddata = () => {
@@ -40,32 +41,32 @@ export const usePlayAudio = () => {
     reset();
     changeName("");
 
-    if (audioElement) {
-      const sourceNode = audioContextRef.current.createMediaElementSource(audioElement);
+    if (audioElement && newAudioContext) {
+      const sourceNode = newAudioContext.createMediaElementSource(audioElement);
       setSourceNode(sourceNode);
-      sourceNode.connect(audioContextRef.current.destination);
+      sourceNode.connect(newAudioContext.destination);
 
-      audioContextRef.current.resume().then(() => {
+      newAudioContext.resume().then(() => {
         audioElement.play();
         audioElement.onended = () => {
-          playNextTrack(index);
+          playNextTrack(index, newAudioContext);
         }
       })
     }
 
     const audioData = await files.file.arrayBuffer();
-    const audioBuffer = await audioContextRef.current.decodeAudioData(audioData);
+    const audioBuffer = await newAudioContext.decodeAudioData(audioData);
     wave(audioBuffer);
   }
 
-  const playNextTrack = (i: number) => {
+  const playNextTrack = async (i: number, auxAudioContext: AudioContext) => {
     const nextTrackIndex = i + 1;
     if (nextTrackIndex < files.length) {
       playAudio(files[nextTrackIndex], nextTrackIndex);
     } else {
-      if (audioContextRef.current) {
-        audioContextRef.current.close();
-        audioContextRef.current = null;
+      if (auxAudioContext && auxAudioContext.state !== "closed") {
+        await auxAudioContext.close();
+        setAudioContext(null);
         setIsPaused(true);
       }
       toast.info("Lista finalizada");
@@ -73,17 +74,17 @@ export const usePlayAudio = () => {
   }
 
   const pause = () => {
-    if (!audioContextRef.current) return
-    audioContextRef.current.suspend();
+    if (!audioContext) return
+    audioContext.suspend();
     setIsPaused(true);
   }
 
   const play = () => {
-    if (!audioContextRef.current) {
+    if (!audioContext) {
       if (track) playAudio(track, track.index);
       return
     }
-    audioContextRef.current.resume();
+    audioContext.resume();
     setIsPaused(false);
   }
 

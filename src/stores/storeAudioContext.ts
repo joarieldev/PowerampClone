@@ -1,8 +1,7 @@
-import type { RefObject } from "react";
 import { create } from "zustand";
 
 interface State {
-  audioContextRef: RefObject<AudioContext | null>;
+  audioContext: AudioContext | null;
   elapsedTime: number;
   isPaused: boolean;
   duration: number;
@@ -10,6 +9,7 @@ interface State {
   sourceNode: MediaElementAudioSourceNode | null;
   analyserNode: AnalyserNode | null;
 
+  setAudioContext: (audioContext: AudioContext | null) => void;
   setElapsedTime: (time: number) => void;
   setIsPaused: (paused: boolean) => void;
   setDuration: (duration: number) => void;
@@ -20,7 +20,7 @@ interface State {
 }
 
 export const useStoreAudioContext = create<State>((set) => ({
-  audioContextRef: { current: null },
+  audioContext: null,
   elapsedTime: 0,
   isPaused: false,
   duration: 0,
@@ -28,6 +28,7 @@ export const useStoreAudioContext = create<State>((set) => ({
   sourceNode: null,
   analyserNode: null,
 
+  setAudioContext: (audioContext) => set({ audioContext: audioContext }),
   setElapsedTime: (time) => set({ elapsedTime: time }),
   setIsPaused: (paused) => set({ isPaused: paused }),
   setDuration: (duration) => set({ duration: duration }),
@@ -38,5 +39,4 @@ export const useStoreAudioContext = create<State>((set) => ({
   }),
   setSourceNode: (sourceNode) => set({ sourceNode: sourceNode }),
   setAnalyserNode: (analyserNode) => set({ analyserNode: analyserNode }),
-
 }));
