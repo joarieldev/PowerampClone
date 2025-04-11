@@ -1,10 +1,13 @@
 import { useStoreAudioContext } from "@/stores/storeAudioContext";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
+import { useStoreChooseVisualizer } from "@/stores/storeChooseVisualizer";
+import { circleSpectrum, circleSpectrumSpring, type IVisualizer, lineWave, lineWaveChill, spectrumCenter, spectrumPlain, spectrumWide } from "@/utils/visualizer";
 
 export const BgVisualizer = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const animationRef = useRef<number>(null);
   const { analyserNode } = useStoreAudioContext();
+  const { mode } = useStoreChooseVisualizer();
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -22,27 +25,35 @@ export const BgVisualizer = () => {
 
   useEffect(() => {
     if (!canvasRef.current || !analyserNode) return;
-    
+
     const canvas = canvasRef.current;
     const ctx = canvas.getContext("2d");
     const bufferLength = analyserNode.frequencyBinCount;
     const dataArray = new Uint8Array(bufferLength);
+    const capPositions = new Array(bufferLength).fill(0);
+
+    if (!ctx) return;
+    const vis: IVisualizer = {
+      canvas,
+      ctx,
+      analyserNode,
+      bufferLength,
+      dataArray,
+      capPositions,
+    }
+
+    const drawChoose = {
+      "line-wave": () => lineWave(vis),
+      "line-wave-chill": () => lineWaveChill(vis),
+      "spectrum-center": () => spectrumCenter(vis),
+      "spectrum-plain": () => spectrumPlain(vis),
+      "spectrum-wide": () => spectrumWide(vis),
+      "circle-spectrum": () => circleSpectrum(vis),
+      "circle-spectrum-spring": () => circleSpectrumSpring(vis),
+    }
 
     function draw() {
-      if (!ctx || !analyserNode) return;
-
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      analyserNode.getByteTimeDomainData(dataArray);
-
-      const barWidth = canvas.width / bufferLength;
-
-      for (let i = 0; i < bufferLength; i++) {
-        const value = dataArray[i] / 256;
-        const y = canvas.height - canvas.height * value;
-        ctx.fillStyle = "white";
-        ctx.fillRect(i * barWidth, y, barWidth, 1);
-      }
-
+      drawChoose[mode]();
       animationRef.current = requestAnimationFrame(draw);
     }
 
@@ -52,9 +63,9 @@ export const BgVisualizer = () => {
       if (animationRef.current !== null)
         cancelAnimationFrame(animationRef.current)
     };
-  }, []);
+  }, [mode, analyserNode]);
 
   return (
-    <canvas ref={canvasRef} className="bg-blue-600/50 absolute -z-10"></canvas>
+    <canvas ref={canvasRef} className="absolute -z-10"></canvas>
   );
 };

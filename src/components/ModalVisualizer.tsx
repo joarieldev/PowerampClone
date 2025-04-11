@@ -1,10 +1,8 @@
-import { usePlayAudio } from "@/hooks/usePlayAudio";
 import { useVisualizer } from "@/hooks/useVisualizer";
 import { Check } from "@/icons/Check";
 import { GraphicEq } from "@/icons/GraphicEq";
 import { GraphicEq2 } from "@/icons/GraphicEq2";
 import { GraphicEq3 } from "@/icons/GraphicEq3";
-import { useStoreAudioContext } from "@/stores/storeAudioContext";
 import { useStoreVisualizer } from "@/stores/storeVisualizer";
 
 export const ModalVisualizer = () => {
