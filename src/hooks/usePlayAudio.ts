@@ -4,15 +4,30 @@ import { useStoreDrawWave } from "@/stores/storeDrawWave";
 import { useStoreFiles } from "@/stores/storeFiles";
 import { useStoreNavbar } from "@/stores/storeNavbar";
 import { useStoreTrack } from "@/stores/storeTrack";
+import { useStoreVisualizer } from "@/stores/storeVisualizer";
 import { toast } from "sonner";
 
 export const usePlayAudio = () => {
 
-  const { audioContext, setAudioContext, elapsedTime, isPaused, setElapsedTime, setIsPaused, duration, setDuration, progressWave, setProgressWave, reset, setSourceNode } = useStoreAudioContext();
-  const { addTrack, track } = useStoreTrack();
-  const { changeName } = useStoreNavbar();
-  const { files } = useStoreFiles();
-  const { addWave } = useStoreDrawWave();
+  const audioContext = useStoreAudioContext((state) => state.audioContext);
+  const setAudioContext = useStoreAudioContext((state) => state.setAudioContext);
+  const elapsedTime = useStoreAudioContext((state) => state.elapsedTime);
+  const isPaused = useStoreAudioContext((state) => state.isPaused);
+  const setElapsedTime = useStoreAudioContext((state) => state.setElapsedTime);
+  const setIsPaused = useStoreAudioContext((state) => state.setIsPaused);
+  const duration = useStoreAudioContext((state) => state.duration);
+  const setDuration = useStoreAudioContext((state) => state.setDuration);
+  const progressWave = useStoreAudioContext((state) => state.progressWave);
+  const setProgressWave = useStoreAudioContext((state) => state.setProgressWave);
+  const reset = useStoreAudioContext((state) => state.reset);
+  const setSourceNode = useStoreAudioContext((state) => state.setSourceNode);
+  const setAnalyserNode = useStoreAudioContext((state) => state.setAnalyserNode);
+  const addTrack = useStoreTrack((state) => state.addTrack);
+  const track = useStoreTrack((state) => state.track);
+  const changeName = useStoreNavbar((state) => state.changeName);
+  const files = useStoreFiles((state) => state.files);
+  const addWave = useStoreDrawWave((state) => state.addWave);
+  const visualizer = useStoreVisualizer((state) => state.visualizer);
 
   const playAudio = async (files: Files, index: number) => {
     if (!files.file) return
@@ -42,9 +57,10 @@ export const usePlayAudio = () => {
     changeName("");
 
     if (audioElement && newAudioContext) {
-      const sourceNode = newAudioContext.createMediaElementSource(audioElement);
-      setSourceNode(sourceNode);
-      sourceNode.connect(newAudioContext.destination);
+      const newSourceNode = newAudioContext.createMediaElementSource(audioElement);
+      setSourceNode(newSourceNode);
+      newSourceNode.connect(newAudioContext.destination);
+      if (visualizer !== "none") analyserVisualizer(newAudioContext, newSourceNode);
 
       newAudioContext.resume().then(() => {
         audioElement.play();
@@ -53,10 +69,11 @@ export const usePlayAudio = () => {
         }
       })
     }
-
+    
     const audioData = await files.file.arrayBuffer();
     const audioBuffer = await newAudioContext.decodeAudioData(audioData);
     wave(audioBuffer);
+
   }
 
   const playNextTrack = async (i: number, auxAudioContext: AudioContext) => {
@@ -108,28 +125,28 @@ export const usePlayAudio = () => {
 
   const wave = (buffer: AudioBuffer) => {
     if (!buffer) return;
-  
+
     const channelData = buffer.getChannelData(0);
-    const numBars = 80; 
+    const numBars = 80;
     const step = Math.floor(channelData.length / numBars);
     const amp = 40;
-    
+
     const w = Array(numBars).fill(5);
-    
+
     for (let i = 0; i < numBars; i++) {
       let min = Infinity;
       let max = -Infinity;
-      
+
       for (let j = i * step; j < (i + 1) * step; j++) {
         const sample = channelData[j];
         if (sample < min) min = sample;
         if (sample > max) max = sample;
       }
-      
+
       const barHeight = Math.abs(max - min) * amp;
       w[i] = barHeight;
     }
-  
+
     addWave(w);
   }
 
@@ -137,6 +154,13 @@ export const usePlayAudio = () => {
     const minutes = Math.floor(time / 60);
     const seconds = Math.floor(time % 60);
     return `${minutes}:${seconds < 10 ? "0" : ""}${seconds}`;
+  }
+
+  const analyserVisualizer = (audio: AudioContext, source: MediaElementAudioSourceNode) => {
+    const analyserNode = audio.createAnalyser();
+    analyserNode.fftSize = 256;
+    source.connect(analyserNode);
+    setAnalyserNode(analyserNode)
   }
 
   return {

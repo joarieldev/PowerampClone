@@ -2,7 +2,10 @@ import { useStoreAudioContext } from "@/stores/storeAudioContext";
 
 export const useVisualizer = () => {
 
-  const { audioContext, sourceNode, analyserNode, setAnalyserNode } = useStoreAudioContext();
+  const audioContext = useStoreAudioContext((state) => state.audioContext);
+  const sourceNode = useStoreAudioContext((state) => state.sourceNode);
+  const analyserNode = useStoreAudioContext((state) => state.analyserNode);
+  const setAnalyserNode = useStoreAudioContext((state) => state.setAnalyserNode);
 
   const sendAnalyser = () => {
     if (!audioContext || !sourceNode) return;
