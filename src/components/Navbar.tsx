@@ -3,6 +3,7 @@ import { Equalizer } from "@/icons/Equalizer";
 import { Search } from "@/icons/Search";
 import { Menu } from "@/icons/Menu";
 import { useStoreNavbar } from "@/stores/storeNavbar";
+import { useIsMoving } from "@/hooks/useIsMoving";
 
 const nav = [
   { name: "library", icon: <Library /> },
@@ -12,9 +13,15 @@ const nav = [
 ];
 
 export const Navbar = () => {
-  const { name, changeName } = useStoreNavbar();
+  const name = useStoreNavbar((state) => state.name);
+  const changeName = useStoreNavbar((state) => state.changeName);
+  const { getOpacity, handlers } = useIsMoving();
+
   return (
-    <nav className="bg-neutral-900/90 text-gray-400 w-full rounded-full flex">
+    <nav
+      className={`"bg-neutral-900/90 text-gray-400 w-full rounded-full flex ${getOpacity()}`}
+      {...handlers}
+    >
       {nav.map((item) => (
         <button
           key={item.name}

@@ -6,7 +6,8 @@ import { GraphicEq3 } from "@/icons/GraphicEq3";
 import { useStoreVisualizer } from "@/stores/storeVisualizer";
 
 export const ModalVisualizer = () => {
-  const { visualizer, handleVisualizer } = useStoreVisualizer();
+  const visualizer = useStoreVisualizer((state) => state.visualizer);
+  const handleVisualizer = useStoreVisualizer((state) => state.handleVisualizer);
   const { sendAnalyser, removeAnalyser } = useVisualizer();
 
   return (
@@ -30,7 +31,7 @@ export const ModalVisualizer = () => {
         </button>
       </li>
       <li>
-        <button className="flex gap-4 p-2 w-full active:bg-neutral-700 rounded-full" onClick={() => handleVisualizer("full")}>
+        <button className="flex gap-4 p-2 w-full active:bg-neutral-700 rounded-full" onClick={() => {handleVisualizer("full"); sendAnalyser();}}>
           <GraphicEq />
           <p className="flex justify-between w-full">
             Pantalla completa
