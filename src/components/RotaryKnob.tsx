@@ -1,15 +1,20 @@
+import { useVolume } from "@/hooks/useVolume";
 import { useRef, useState } from "react";
 
 interface Props {
   txt: string;
   size?: number;
+  perc?: number;
+  angle?: number;
 }
 
-export const RotaryKnob = ({ txt, size }: Props) => {
+export const RotaryKnob = ({ txt, size, perc, angle = 0 }: Props) => {
   const cardRef = useRef<HTMLDivElement>(null);
   const progressRef = useRef<HTMLDivElement>(null);
   const [isDragging, setIsDragging] = useState(false);
-  const [percentage, setPercentage] = useState(0);
+  const [percentage, setPercentage] = useState(perc || 0);
+
+  const { volumeControl } = useVolume();
 
   const handleMouseDown = () => {
     setIsDragging(true);
@@ -38,9 +43,12 @@ export const RotaryKnob = ({ txt, size }: Props) => {
       calculatedAngle = (calculatedAngle + 180) % 360;
 
       if (calculatedAngle <= 180 && calculatedAngle >= 0) {
-        const calculatedPercentage = (calculatedAngle / 180) * 100;
-        setPercentage(Math.round(calculatedPercentage));
-
+        const percentage = Math.round((calculatedAngle / 180) * 100);
+        setPercentage(percentage);
+        if (txt === "Volumen") {
+          const converted = percentage === 100 ? 1 : -(100 - percentage) / 100;
+          volumeControl(converted);
+        }
         cardRef.current.style.transform = `rotate(${calculatedAngle}deg)`;
         if (progressRef.current) {
           progressRef.current.style.transform = `rotate(${calculatedAngle}deg)`;
@@ -58,6 +66,7 @@ export const RotaryKnob = ({ txt, size }: Props) => {
       <div className="relative size-40" style={{ width: size, height: size }}>
         <div
           ref={cardRef}
+          style={{ transform: `rotate(${angle}deg)` }}
           onMouseDown={handleMouseDown}
           onMouseMove={handleMouseMove}
           onMouseUp={handleMouseUp}
@@ -65,10 +74,11 @@ export const RotaryKnob = ({ txt, size }: Props) => {
         >
           <span className="w-4 h-2 bg-white rounded pointer-events-none"></span>
         </div>
-        <div className="absolute -inset-2 bg-[conic-gradient(rgba(0,0,255,0)_0deg_90deg,black_90deg_270deg,rgba(0,0,255,0)_270deg_360deg)] rounded-full -z-10"></div>
+        <div className="absolute -inset-2 bg-[conic-gradient(rgba(0,0,255,0)_0deg_90deg,black_90deg_270deg,rgba(0,0,255,0)_270deg_360deg)] rounded-full -z-[9]"></div>
         <div
           ref={progressRef}
-          className="absolute -inset-2 bg-[conic-gradient(black_0deg_90deg,rgba(0,255,115)_90deg_270deg,black_270deg_360deg)] rounded-full -z-20"
+          style={{ transform: `rotate(${angle}deg)` }}
+          className="absolute -inset-2 bg-[conic-gradient(black_0deg_90deg,rgba(0,255,115)_90deg_270deg,black_270deg_360deg)] rounded-full -z-[10]"
         ></div>
       </div>
       <div className="flex flex-col items-center">

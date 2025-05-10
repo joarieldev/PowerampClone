@@ -6,6 +6,7 @@ import { useStoreNavbar } from "@/stores/storeNavbar";
 import { useStoreTrack } from "@/stores/storeTrack";
 import { useStoreVisualizer } from "@/stores/storeVisualizer";
 import { toast } from "sonner";
+import { useVolume } from "./useVolume";
 
 export const usePlayAudio = () => {
 
@@ -28,6 +29,7 @@ export const usePlayAudio = () => {
   const files = useStoreFiles((state) => state.files);
   const addWave = useStoreDrawWave((state) => state.addWave);
   const visualizer = useStoreVisualizer((state) => state.visualizer);
+  const {volumeInit} = useVolume();
 
   const playAudio = async (files: Files, index: number) => {
     if (!files.file) return
@@ -60,8 +62,10 @@ export const usePlayAudio = () => {
       const newSourceNode = newAudioContext.createMediaElementSource(audioElement);
       setSourceNode(newSourceNode);
       newSourceNode.connect(newAudioContext.destination);
-      if (visualizer !== "none") analyserVisualizer(newAudioContext, newSourceNode);
 
+      if (visualizer !== "none") analyserVisualizer(newAudioContext, newSourceNode);
+      volumeInit(newAudioContext, newSourceNode);
+      
       newAudioContext.resume().then(() => {
         audioElement.play();
         audioElement.onended = () => {
@@ -69,7 +73,7 @@ export const usePlayAudio = () => {
         }
       })
     }
-    
+
     const audioData = await files.file.arrayBuffer();
     const audioBuffer = await newAudioContext.decodeAudioData(audioData);
     wave(audioBuffer);
