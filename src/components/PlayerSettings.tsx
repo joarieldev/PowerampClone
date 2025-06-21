@@ -12,6 +12,7 @@ import { Modal } from "./Modal";
 import { useStoreVisualizer } from "@/stores/storeVisualizer";
 import { GraphicEq2 } from "@/icons/GraphicEq2";
 import { GraphicEq3 } from "@/icons/GraphicEq3";
+import { useStoreRepeat } from "@/stores/storeRepeat";
 
 const MODAL = {
   none: "",
@@ -22,21 +23,24 @@ const ICON_VISUALIZER = {
   none: GraphicEq3,
   middle: GraphicEq2,
   full: GraphicEq,
-}
+};
 
 export const PlayerSettings = () => {
   const { track } = useStoreTrack();
   const { files } = useStoreFiles();
   const { isModal, handleModal } = useModal();
-  const [selectedModal, setSelectedModal] = useState<keyof typeof MODAL>("none");
+  const [selectedModal, setSelectedModal] =
+    useState<keyof typeof MODAL>("none");
   const { visualizer } = useStoreVisualizer();
+  const repeat = useStoreRepeat((state) => state.repeat);
+  const setRepeat = useStoreRepeat((state) => state.setRepeat);
 
   const OpModal = MODAL[selectedModal];
   const IconVisualizer = ICON_VISUALIZER[visualizer];
 
   return (
     <>
-      <div className="flex justify-between items-center text-gray-300">
+      <div className="flex justify-between items-center text-gray-400">
         <div className="flex gap-2">
           <button
             onClick={() => {
@@ -45,7 +49,7 @@ export const PlayerSettings = () => {
             }}
             className="bg-neutral-900/50 rounded-full grid place-content-center transition active:bg-neutral-800/50 py-1 px-5"
           >
-           <IconVisualizer />
+            <IconVisualizer />
           </button>
           <button
             onClick={() => {
@@ -57,12 +61,15 @@ export const PlayerSettings = () => {
             <Clock />
           </button>
         </div>
-        <span className="px-2 bg-neutral-900/50 rounded-full py-0.5 text-sm">
+        <span className="px-2 bg-neutral-900/50 rounded-full py-0.5 text-sm text-white">
           {track ? `${track.index + 1}/${files.length}` : "-/-"}
         </span>
         <div className="flex gap-2">
-          <button className="bg-neutral-900/50 rounded-full grid place-content-center transition active:bg-neutral-800/50 py-1 px-5">
-            <ArrowRotate />
+          <button
+            className="bg-neutral-900/50 rounded-full grid place-content-center transition active:bg-neutral-800/50 py-1 px-5"
+            onClick={() => setRepeat()}
+          >
+            <ArrowRotate className={`${repeat ? "text-white" : ""}`} />
           </button>
           <button className="bg-neutral-900/50 rounded-full grid place-content-center transition active:bg-neutral-800/50 py-1 px-5">
             <ArrowShuffle />

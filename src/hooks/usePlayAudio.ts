@@ -7,6 +7,7 @@ import { useStoreTrack } from "@/stores/storeTrack";
 import { useStoreVisualizer } from "@/stores/storeVisualizer";
 import { toast } from "sonner";
 import { useVolume } from "./useVolume";
+import { useStoreRepeat } from "@/stores/storeRepeat";
 
 export const usePlayAudio = () => {
 
@@ -29,7 +30,8 @@ export const usePlayAudio = () => {
   const files = useStoreFiles((state) => state.files);
   const addWave = useStoreDrawWave((state) => state.addWave);
   const visualizer = useStoreVisualizer((state) => state.visualizer);
-  const {volumeInit} = useVolume();
+  const { volumeInit } = useVolume();
+  // const repeat = useStoreRepeat((state) => state.repeat);
 
   const playAudio = async (files: Files, index: number) => {
     if (!files.file) return
@@ -65,11 +67,12 @@ export const usePlayAudio = () => {
 
       if (visualizer !== "none") analyserVisualizer(newAudioContext, newSourceNode);
       volumeInit(newAudioContext, newSourceNode);
-      
+
       newAudioContext.resume().then(() => {
         audioElement.play();
         audioElement.onended = () => {
-          playNextTrack(index, newAudioContext);
+          const repeat = useStoreRepeat.getState().repeat;
+          playNextTrack(index, newAudioContext, repeat);
         }
       })
     }
@@ -80,8 +83,8 @@ export const usePlayAudio = () => {
 
   }
 
-  const playNextTrack = async (i: number, auxAudioContext: AudioContext) => {
-    const nextTrackIndex = i + 1;
+  const playNextTrack = async (i: number, auxAudioContext: AudioContext, repeat: boolean) => {
+    const nextTrackIndex = repeat ? i : i + 1;
     if (nextTrackIndex < files.length) {
       playAudio(files[nextTrackIndex], nextTrackIndex);
     } else {
