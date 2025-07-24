@@ -6,12 +6,15 @@ import { Toaster } from "sonner";
 import { useInputRef } from "@/hooks/useInputRef";
 import { usePlayAudio } from "@/hooks/usePlayAudio";
 import { useStoreTrack } from "@/stores/storeTrack";
+import { useStoreShuffle } from "@/stores/storeShuffle";
 
 export const Library = () => {
   const { files } = useStoreFiles();
   const { fileInputRef, handleFileChange, onTargetClick } = useInputRef();
   const { playAudio } = usePlayAudio();
   const { track } = useStoreTrack();
+  const shuffle = useStoreShuffle((state) => state.shuffle);
+  const setShuffleList = useStoreShuffle((state) => state.setShuffleList);
 
   // useEffect(() => {
   //   if (files.length > 0) {
@@ -53,7 +56,14 @@ export const Library = () => {
             {files.map((item) => (
               <li
                 key={item.id}
-                onClick={() => playAudio(item, item.index)}
+                onClick={() => {
+                  if (shuffle) {
+                    setShuffleList(files, item.index);
+                    playAudio(item, 0);
+                  }else{
+                    playAudio(item, item.index);
+                  }
+                }}
                 className={`hover:bg-neutral-700/50 rounded-lg cursor-pointer p-2 ${
                   item.id === track?.id && "bg-neutral-700/50"
                 }`}

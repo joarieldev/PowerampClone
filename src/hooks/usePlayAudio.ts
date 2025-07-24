@@ -8,6 +8,7 @@ import { useStoreVisualizer } from "@/stores/storeVisualizer";
 import { toast } from "sonner";
 import { useVolume } from "./useVolume";
 import { useStoreRepeat } from "@/stores/storeRepeat";
+import { useStoreShuffle } from "@/stores/storeShuffle";
 
 export const usePlayAudio = () => {
 
@@ -31,7 +32,8 @@ export const usePlayAudio = () => {
   const addWave = useStoreDrawWave((state) => state.addWave);
   const visualizer = useStoreVisualizer((state) => state.visualizer);
   const { volumeInit } = useVolume();
-  // const repeat = useStoreRepeat((state) => state.repeat);
+  const shuffle = useStoreShuffle((state) => state.shuffle);
+  const shuffleList = useStoreShuffle((state) => state.shuffleList);
 
   const playAudio = async (files: Files, index: number) => {
     if (!files.file) return
@@ -72,7 +74,8 @@ export const usePlayAudio = () => {
         audioElement.play();
         audioElement.onended = () => {
           const repeat = useStoreRepeat.getState().repeat;
-          playNextTrack(index, newAudioContext, repeat);
+          const shuffler = useStoreShuffle.getState().shuffle;
+          playNextTrack(index, newAudioContext, repeat, shuffler);
         }
       })
     }
@@ -83,10 +86,14 @@ export const usePlayAudio = () => {
 
   }
 
-  const playNextTrack = async (i: number, auxAudioContext: AudioContext, repeat: boolean) => {
-    const nextTrackIndex = repeat ? i : i + 1;
+  const playNextTrack = async (i: number, auxAudioContext: AudioContext, repeat: boolean, shuffler: boolean) => {
+    let nextTrackIndex = repeat ? i : i + 1;
     if (nextTrackIndex < files.length) {
-      playAudio(files[nextTrackIndex], nextTrackIndex);
+      if (shuffler) {
+        playAudio(shuffleList[nextTrackIndex], nextTrackIndex);
+      } else {
+        playAudio(files[nextTrackIndex], nextTrackIndex);
+      }
     } else {
       if (auxAudioContext && auxAudioContext.state !== "closed") {
         await auxAudioContext.close();
@@ -115,7 +122,11 @@ export const usePlayAudio = () => {
   const prev = (i: number) => {
     const prevTrackIndex = i - 1;
     if (prevTrackIndex >= 0) {
-      playAudio(files[prevTrackIndex], prevTrackIndex);
+      if (shuffle) {
+        playAudio(shuffleList[prevTrackIndex], prevTrackIndex);
+      } else {
+        playAudio(files[prevTrackIndex], prevTrackIndex);
+      }
     } else {
       toast.info("Inicio de la lista");
     }
@@ -124,7 +135,11 @@ export const usePlayAudio = () => {
   const next = (i: number) => {
     const nextTrackIndex = i + 1;
     if (nextTrackIndex < files.length) {
-      playAudio(files[nextTrackIndex], nextTrackIndex);
+      if (shuffle) {
+        playAudio(shuffleList[nextTrackIndex], nextTrackIndex);
+      } else {
+        playAudio(files[nextTrackIndex], nextTrackIndex);
+      }
     } else {
       toast.info("Fin de la lista");
     }

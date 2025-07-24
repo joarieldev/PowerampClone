@@ -13,6 +13,7 @@ import { useStoreVisualizer } from "@/stores/storeVisualizer";
 import { GraphicEq2 } from "@/icons/GraphicEq2";
 import { GraphicEq3 } from "@/icons/GraphicEq3";
 import { useStoreRepeat } from "@/stores/storeRepeat";
+import { useStoreShuffle } from "@/stores/storeShuffle";
 
 const MODAL = {
   none: "",
@@ -26,17 +27,39 @@ const ICON_VISUALIZER = {
 };
 
 export const PlayerSettings = () => {
-  const { track } = useStoreTrack();
-  const { files } = useStoreFiles();
+  const track = useStoreTrack((state) => state.track);
+  const addTrack = useStoreTrack((state) => state.addTrack);
+  const files = useStoreFiles((state) => state.files);
   const { isModal, handleModal } = useModal();
   const [selectedModal, setSelectedModal] =
     useState<keyof typeof MODAL>("none");
   const { visualizer } = useStoreVisualizer();
   const repeat = useStoreRepeat((state) => state.repeat);
   const setRepeat = useStoreRepeat((state) => state.setRepeat);
+  const shuffle = useStoreShuffle((state) => state.shuffle);
+  const setShuffle = useStoreShuffle((state) => state.setShuffle);
+  const setShuffleList = useStoreShuffle((state) => state.setShuffleList);
+  const shuffleList = useStoreShuffle((state) => state.shuffleList);
 
   const OpModal = MODAL[selectedModal];
   const IconVisualizer = ICON_VISUALIZER[visualizer];
+
+  const handleShuffle = () => {
+    setShuffle();
+    let newTrack = track;
+    if (useStoreShuffle.getState().shuffle) {
+      setShuffleList(files, track?.index);
+      if (newTrack) {
+        newTrack.index = 0;
+        addTrack(newTrack);
+      }
+    } else {
+      if (newTrack) {
+        newTrack.index = files.findIndex((item) => item.id === track?.id);
+        addTrack(newTrack);
+      }
+    }
+  };
 
   return (
     <>
@@ -62,7 +85,9 @@ export const PlayerSettings = () => {
           </button>
         </div>
         <span className="px-2 bg-neutral-900/50 rounded-full py-0.5 text-sm text-white">
-          {track ? `${track.index + 1}/${files.length}` : "-/-"}
+          {!track && "-/-"}
+          {track && !shuffle && `${track.index + 1}/${files.length}`}
+          {track && shuffle && `${track.index + 1}/${shuffleList.length}`}
         </span>
         <div className="flex gap-2">
           <button
@@ -71,8 +96,11 @@ export const PlayerSettings = () => {
           >
             <ArrowRotate className={`${repeat ? "text-white" : ""}`} />
           </button>
-          <button className="bg-neutral-900/50 rounded-full grid place-content-center transition active:bg-neutral-800/50 py-1 px-5">
-            <ArrowShuffle />
+          <button
+            className="bg-neutral-900/50 rounded-full grid place-content-center transition active:bg-neutral-800/50 py-1 px-5"
+            onClick={handleShuffle}
+          >
+            <ArrowShuffle className={`${shuffle ? "text-white" : ""}`} />
           </button>
         </div>
       </div>
