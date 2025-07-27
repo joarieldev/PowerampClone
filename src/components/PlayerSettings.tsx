@@ -14,6 +14,7 @@ import { GraphicEq2 } from "@/icons/GraphicEq2";
 import { GraphicEq3 } from "@/icons/GraphicEq3";
 import { useStoreRepeat } from "@/stores/storeRepeat";
 import { useStoreShuffle } from "@/stores/storeShuffle";
+import { useStoreTime } from "@/stores/storeTimer";
 
 const MODAL = {
   none: "",
@@ -40,6 +41,7 @@ export const PlayerSettings = () => {
   const setShuffle = useStoreShuffle((state) => state.setShuffle);
   const setShuffleList = useStoreShuffle((state) => state.setShuffleList);
   const shuffleList = useStoreShuffle((state) => state.shuffleList);
+  const timerActive = useStoreTime((state) => state.timerActive);
 
   const OpModal = MODAL[selectedModal];
   const IconVisualizer = ICON_VISUALIZER[visualizer];
@@ -81,7 +83,7 @@ export const PlayerSettings = () => {
             }}
             className="bg-neutral-900/50 rounded-full grid place-content-center transition active:bg-neutral-800/50 py-1 px-5"
           >
-            <Clock />
+            <Clock className={`${timerActive ? "text-white" : ""}`} />
           </button>
         </div>
         <span className="px-2 bg-neutral-900/50 rounded-full py-0.5 text-sm text-white">
