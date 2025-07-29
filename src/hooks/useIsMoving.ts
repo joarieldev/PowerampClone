@@ -1,4 +1,5 @@
 import { useStoreIsMove } from "@/stores/storeIsMove";
+import { useStoreNavbar } from "@/stores/storeNavbar";
 import { useStoreVisualizer } from "@/stores/storeVisualizer";
 
 export const useIsMoving = () => {
@@ -7,10 +8,11 @@ export const useIsMoving = () => {
   const setIsMoving = useStoreIsMove((state) => state.setIsMoving);
   const timer = useStoreIsMove((state) => state.timer);
   const setTimer = useStoreIsMove((state) => state.setTimer);
+  const name = useStoreNavbar((state) => state.name);
 
   const getOpacity = () => {
-    if (visualizer === "middle" && !isMoving) return "opacity-25";
-    if (visualizer === "full" && !isMoving) return "opacity-0";
+    if (visualizer === "middle" && !isMoving && name === "") return "opacity-25";
+    if (visualizer === "full" && !isMoving && name === "") return "opacity-0";
     return "";
   };
 
@@ -23,7 +25,7 @@ export const useIsMoving = () => {
     setTimer(auxTimer);
   };
 
-  const handlers = visualizer !== "none" ? { onMouseMove: handleMove } : {};
+  const handlers = visualizer !== "none" && name === "" ? { onMouseMove: handleMove } : {};
   return {
     getOpacity,
     handlers,

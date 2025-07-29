@@ -15,13 +15,7 @@ export const Windows = () => {
 
   return (
     <>
-      {
-        visualizer === "none" ? (
-          <BgCover />
-        ):(
-          <BgVisualizer />
-        )
-      }
+      {visualizer === "none" || name !== "" ? <BgCover /> : <BgVisualizer />}
       {name === "" && <Main />}
       {name === "library" && <Library />}
       {name === "equalizer" && <Equalizer />}

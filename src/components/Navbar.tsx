@@ -19,7 +19,7 @@ export const Navbar = () => {
 
   return (
     <nav
-      className={`"bg-neutral-900/90 text-gray-400 w-full rounded-full flex ${getOpacity()}`}
+      className={`bg-neutral-900/90 text-gray-400 w-full rounded-full flex ${getOpacity()}`}
       {...handlers}
     >
       {nav.map((item) => (
