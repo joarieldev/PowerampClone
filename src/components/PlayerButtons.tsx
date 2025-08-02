@@ -39,7 +39,7 @@ export const PlayerButtons = () => {
           onClick={() => {
             track ? prev(track.index) : null;
           }}
-          className="rounded-full bg-black grid place-content-center transition active:bg-neutral-800 size-14"
+          className="rounded-full bg-white dark:bg-black grid place-content-center transition active:bg-neutral-400 dark:active:bg-neutral-800 size-14 border border-gray-300 dark:border-neutral-900"
         >
           <TrackPrev className="size-8" />
         </button>
@@ -48,7 +48,7 @@ export const PlayerButtons = () => {
             onClick={() => {
               track ? play() : null;
             }}
-            className="rounded-full bg-black grid place-content-center transition active:bg-neutral-800 size-20"
+            className="rounded-full bg-white dark:bg-black grid place-content-center transition active:bg-neutral-400 dark:active:bg-neutral-800 size-20 border border-gray-300 dark:border-neutral-900"
           >
             <Play className="size-12" />
           </button>
@@ -57,7 +57,7 @@ export const PlayerButtons = () => {
             onClick={() => {
               track ? pause() : null;
             }}
-            className="rounded-full bg-black grid place-content-center transition active:bg-neutral-800 size-20"
+            className="rounded-full bg-white dark:bg-black grid place-content-center transition active:bg-neutral-400 dark:active:bg-neutral-800 size-20 border border-gray-300 dark:border-neutral-900"
           >
             <Pause className="size-12" />
           </button>
@@ -66,16 +66,16 @@ export const PlayerButtons = () => {
           onClick={() => {
             track ? next(track.index) : null;
           }}
-          className="rounded-full bg-black grid place-content-center transition active:bg-neutral-800 size-14"
+          className="rounded-full bg-white dark:bg-black grid place-content-center transition active:bg-neutral-400 dark:active:bg-neutral-800 size-14 border border-gray-300 dark:border-neutral-900"
         >
           <TrackNext className="size-8" />
         </button>
       </div>
       <div className="flex justify-between">
-        <span className="px-2 bg-black rounded-full py-0.5 text-sm font-medium">
+        <span className="px-2 bg-white dark:bg-black rounded-full py-0.5 text-sm font-medium">
           {formatTime(elapsedTime)}
         </span>
-        <span className="px-2 bg-black rounded-full py-0.5 text-xs">
+        <span className="px-2 bg-white dark:bg-black rounded-full py-0.5 text-xs">
           {track
             ? [
                 track.metadata.sampleRate,
@@ -86,7 +86,7 @@ export const PlayerButtons = () => {
               ]
             : "-"}
         </span>
-        <span className="px-2 bg-black rounded-full py-0.5 text-sm font-medium">
+        <span className="px-2 bg-white dark:bg-black rounded-full py-0.5 text-sm font-medium">
           {formatTime(duration)}
         </span>
       </div>

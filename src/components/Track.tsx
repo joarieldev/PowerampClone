@@ -8,7 +8,7 @@ interface Props {
 
 export const Track = ({ metadata }: Props) => {
   return (
-    <div className="flex flex-row gap-6 h-24 items-center">
+    <div className="flex flex-row gap-6 h-24 items-center text-black dark:text-white">
       <div className="w-36">
         <img
           src={metadata.cover ? metadata.cover : bgcover.src}

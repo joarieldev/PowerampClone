@@ -29,9 +29,9 @@ export const Library = () => {
           <Toaster position="top-right" />
           <div className="flex flex-col items-center justify-center">
             <button onClick={onTargetClick}>
-              <MusicNotePlus className="text-gray-400" />
+              <MusicNotePlus className="text-gray-600 dark:text-gray-400" />
             </button>
-            <p className="text-sm text-gray-300">
+            <p className="text-sm text-gray-700 dark:text-gray-300">
               Haga clic para cargar o arrastre y suelte
             </p>
             <input
@@ -49,7 +49,7 @@ export const Library = () => {
 
       {files.length > 0 && (
         <div className="w-full h-full">
-          <h1 className="text-white text-2xl font-medium pt-2 pb-3">
+          <h1 className="text-black dark:text-white text-2xl font-medium pt-2 pb-3">
             Biblioteca
           </h1>
           <ul>
@@ -64,8 +64,8 @@ export const Library = () => {
                     playAudio(item, item.index);
                   }
                 }}
-                className={`hover:bg-neutral-700/50 rounded-lg cursor-pointer p-2 ${
-                  item.id === track?.id && "bg-neutral-700/50"
+                className={`hover:bg-neutral-300/50 dark:hover:bg-neutral-700/50 rounded-lg cursor-pointer p-2 ${
+                  item.id === track?.id && "bg-neutral-300/50 dark:bg-neutral-700/50"
                 }`}
               >
                 <Track metadata={item.metadata} />

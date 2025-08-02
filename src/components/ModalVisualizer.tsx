@@ -13,8 +13,8 @@ export const ModalVisualizer = () => {
   return (
     <ul className="w-[273px]">
       <li>
-        <button className="flex gap-4 p-2 w-full active:bg-neutral-700 rounded-full" onClick={() => {handleVisualizer("none"); removeAnalyser();}}>
-          <GraphicEq3 />
+        <button className="flex gap-4 p-2 w-full active:bg-neutral-300 dark:active:bg-neutral-700 rounded-full" onClick={() => {handleVisualizer("none"); removeAnalyser();}}>
+          <GraphicEq3 className="text-gray-500 dark:text-gray-400" />
           <p className="flex justify-between w-full">
             Deshabilitar visualización
             {visualizer === "none" && <Check />}
@@ -22,7 +22,7 @@ export const ModalVisualizer = () => {
         </button>
       </li>
       <li>
-        <button className="flex gap-4 p-2 w-full active:bg-neutral-700 rounded-full" onClick={() => {handleVisualizer("middle"); sendAnalyser();}}>
+        <button className="flex gap-4 p-2 w-full active:bg-neutral-300 dark:active:bg-neutral-700 rounded-full" onClick={() => {handleVisualizer("middle"); sendAnalyser();}}>
           <GraphicEq2 />
           <p className="flex justify-between w-full">
             Difuminar controles
@@ -31,7 +31,7 @@ export const ModalVisualizer = () => {
         </button>
       </li>
       <li>
-        <button className="flex gap-4 p-2 w-full active:bg-neutral-700 rounded-full" onClick={() => {handleVisualizer("full"); sendAnalyser();}}>
+        <button className="flex gap-4 p-2 w-full active:bg-neutral-300 dark:active:bg-neutral-700 rounded-full" onClick={() => {handleVisualizer("full"); sendAnalyser();}}>
           <GraphicEq />
           <p className="flex justify-between w-full">
             Pantalla completa

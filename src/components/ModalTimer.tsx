@@ -65,7 +65,7 @@ export const ModalTimer = () => {
   return (
     <div className="px-2 space-y-3">
       <p className="flex gap-2">
-        <Clock className="text-neutral-400" />
+        <Clock className="dark:text-neutral-400" />
         <span>
           {"Temporizador: "}
           {timerActive
@@ -88,18 +88,18 @@ export const ModalTimer = () => {
       />
       <div className="flex justify-between gap-3">
         <button
-          className="active:bg-neutral-700 py-1 px-3"
+          className="active:bg-neutral-300 dark:active:bg-neutral-700 py-1 px-3"
           onClick={handleReset}
         >
           Restablecer
         </button>
         <button
-          className="active:bg-neutral-700 py-1 px-3"
+          className="active:bg-neutral-300 dark:active:bg-neutral-700 py-1 px-3"
           onClick={handleModal}
         >
           Cancelar
         </button>
-        <button className="active:bg-neutral-700 py-1 px-3" onClick={handleOK}>
+        <button className="active:bg-neutral-300 dark:active:bg-neutral-700 py-1 px-3" onClick={handleOK}>
           OK
         </button>
       </div>

@@ -66,6 +66,6 @@ export const BgVisualizer = () => {
   }, [mode, analyserNode]);
 
   return (
-    <canvas ref={canvasRef} className="absolute -z-10"></canvas>
+    <canvas ref={canvasRef} className="absolute -z-10 bg-black"></canvas>
   );
 };

@@ -8,7 +8,7 @@ export const Equalizer = () => {
   const angle = (percentage / 100) * 180;
 
   return (
-    <div className="text-white w-full grid grid-rows-[1fr] h-full rounded-lg">
+    <div className="w-full grid grid-rows-[1fr] h-full rounded-lg">
       <article className="flex justify-center items-center">
         <RotaryKnob txt="Volumen" perc={percentage} angle={angle} />
       </article>

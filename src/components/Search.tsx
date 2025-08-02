@@ -37,7 +37,7 @@ export const Search = () => {
   };
 
   return (
-    <div className="text-white w-full grid grid-rows-[auto,1fr] h-full rounded-lg">
+    <div className="w-full grid grid-rows-[auto,1fr] h-full rounded-lg">
       <form className="mb-2 sticky top-2" onSubmit={(e) => e.preventDefault()}>
         <label htmlFor="search" className="sr-only">
           Search
@@ -54,11 +54,11 @@ export const Search = () => {
             value={searchText}
             onChange={handleOnChange}
             autoFocus
-            className="w-full pl-11 pr-11 py-2 bg--200 bg-neutral-900/75 rounded-full text-sm outline-none cursor-pointer"
+            className="w-full pl-11 pr-11 py-2 bg--200 bg-neutral-200/75 dark:bg-neutral-900/75 rounded-full text-sm outline-none cursor-pointer"
           />
           <div className="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-400">
             <button
-              className="rounded-full cursor-pointer active:bg-gray-500/50"
+              className="rounded-full cursor-pointer active:bg-gray-400/50 dark:active:bg-gray-500/50"
               onClick={clearInput}
               type="button"
             >
@@ -74,8 +74,8 @@ export const Search = () => {
               <li
                 key={item.id}
                 onClick={() => playAudio(item, item.index)}
-                className={`hover:bg-neutral-700/50 rounded-lg cursor-pointer p-2 ${
-                  item.id === track?.id && "bg-neutral-700/50"
+                className={`hover:bg-neutral-300/50 dark:hover:bg-neutral-700/50 rounded-lg cursor-pointer p-2 ${
+                  item.id === track?.id && "bg-neutral-300/50 dark:bg-neutral-700/50"
                 }`}
               >
                 <Track metadata={item.metadata} />

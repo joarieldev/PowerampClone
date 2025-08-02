@@ -4,6 +4,8 @@ import { Search } from "@/icons/Search";
 import { Menu } from "@/icons/Menu";
 import { useStoreNavbar } from "@/stores/storeNavbar";
 import { useIsMoving } from "@/hooks/useIsMoving";
+import { useEffect } from "react";
+import { useTheme } from "@/hooks/useTheme";
 
 const nav = [
   { name: "library", icon: <Library /> },
@@ -16,10 +18,15 @@ export const Navbar = () => {
   const name = useStoreNavbar((state) => state.name);
   const changeName = useStoreNavbar((state) => state.changeName);
   const { getOpacity, handlers } = useIsMoving();
+  const { updateTheme } = useTheme();
+
+  useEffect(() => {
+    updateTheme();
+  }, []);
 
   return (
     <nav
-      className={`bg-neutral-900/90 text-gray-400 w-full rounded-full flex ${getOpacity()}`}
+      className={`bg-white dark:bg-neutral-900/90 text-gray-400 w-full rounded-full flex ${getOpacity()} border border-gray-300 dark:border-neutral-900`}
       {...handlers}
     >
       {nav.map((item) => (
@@ -28,8 +35,8 @@ export const Navbar = () => {
           onClick={() =>
             item.name === name ? changeName("") : changeName(item.name)
           }
-          className={`py-2 w-full rounded-full grid place-content-center transition active:bg-neutral-800 ${
-            item.name === name && "text-white"
+          className={`py-2 w-full rounded-full grid place-content-center transition active:bg-neutral-300 dark:active:bg-neutral-800 ${
+            item.name === name && "text-black dark:text-white"
           }`}
         >
           {item.icon}

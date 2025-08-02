@@ -65,44 +65,50 @@ export const PlayerSettings = () => {
 
   return (
     <>
-      <div className="flex justify-between items-center text-gray-400">
+      <div className="flex justify-between items-center text-gray-600 dark:text-gray-400">
         <div className="flex gap-2">
           <button
             onClick={() => {
               handleModal();
               setSelectedModal("visualizer");
             }}
-            className="bg-neutral-900/50 rounded-full grid place-content-center transition active:bg-neutral-800/50 py-1 px-5"
+            className="bg-neutral-200/50 dark:bg-neutral-900/50 rounded-full grid place-content-center transition active:bg-neutral-400/50 dark:active:bg-neutral-800/50 py-1 px-5"
           >
-            <IconVisualizer />
+            <IconVisualizer className={`${visualizer !== "none" ? "text-black dark:text-white" : ""}`} />
           </button>
           <button
             onClick={() => {
               handleModal();
               setSelectedModal("timer");
             }}
-            className="bg-neutral-900/50 rounded-full grid place-content-center transition active:bg-neutral-800/50 py-1 px-5"
+            className="bg-neutral-200/50 dark:bg-neutral-900/50 rounded-full grid place-content-center transition active:bg-neutral-400/50 dark:active:bg-neutral-800/50 py-1 px-5"
           >
-            <Clock className={`${timerActive ? "text-white" : ""}`} />
+            <Clock
+              className={`${timerActive ? "text-black dark:text-white" : ""}`}
+            />
           </button>
         </div>
-        <span className="px-2 bg-neutral-900/50 rounded-full py-0.5 text-sm text-white">
+        <span className="px-2 bg-neutral-200/50 dark:bg-neutral-900/50 rounded-full py-0.5 text-sm text-black dark:text-white">
           {!track && "-/-"}
           {track && !shuffle && `${track.index + 1}/${files.length}`}
           {track && shuffle && `${track.index + 1}/${shuffleList.length}`}
         </span>
         <div className="flex gap-2">
           <button
-            className="bg-neutral-900/50 rounded-full grid place-content-center transition active:bg-neutral-800/50 py-1 px-5"
+            className="bg-neutral-200/50 dark:bg-neutral-900/50 rounded-full grid place-content-center transition active:bg-neutral-400/50 dark:active:bg-neutral-800/50 py-1 px-5"
             onClick={() => setRepeat()}
           >
-            <ArrowRotate className={`${repeat ? "text-white" : ""}`} />
+            <ArrowRotate
+              className={`${repeat ? "text-black dark:text-white" : ""}`}
+            />
           </button>
           <button
-            className="bg-neutral-900/50 rounded-full grid place-content-center transition active:bg-neutral-800/50 py-1 px-5"
+            className="bg-neutral-200/50 dark:bg-neutral-900/50 rounded-full grid place-content-center transition active:bg-neutral-400/50 dark:active:bg-neutral-800/50 py-1 px-5"
             onClick={handleShuffle}
           >
-            <ArrowShuffle className={`${shuffle ? "text-white" : ""}`} />
+            <ArrowShuffle
+              className={`${shuffle ? "text-black dark:text-white" : ""}`}
+            />
           </button>
         </div>
       </div>

@@ -11,7 +11,7 @@ export const Main = () => {
 
   return (
     <div
-      className={`text-white w-full grid grid-rows-[auto,1fr] sm:grid-rows-[1fr,auto] h-full 
+      className={`text-black dark:text-white w-full grid grid-rows-[auto,1fr] sm:grid-rows-[1fr,auto] h-full 
       ${getOpacity()}`}
       {...handlers}
     >
@@ -27,10 +27,10 @@ export const Main = () => {
           </div>
         </div>
         <div className="flex flex-col justify-center items-center py-2 gap-0.5">
-          <h1 className="text-xl font-bold rounded-full bg-neutral-900/50 py-1 px-3 truncate text-clip max-w-72">
+          <h1 className="text-xl font-bold rounded-full bg-neutral-200/50 dark:bg-neutral-900/50 py-1 px-3 truncate text-clip max-w-72">
             {track?.metadata.title ?? "-"}
           </h1>
-          <h2 className="rounded-full bg-neutral-900/50 py-1 px-3 truncate text-clip max-w-72">
+          <h2 className="rounded-full bg-neutral-200/50 dark:bg-neutral-900/50 py-1 px-3 truncate text-clip max-w-72">
             {track?.metadata.artist ?? "-"}
           </h2>
         </div>
